@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import {
   MapPin, CreditCard, CheckCircle, ShoppingBag, User, Phone,
   Mail, FileText, Loader2, ShieldCheck, Truck, Building2,
-  Wallet, ArrowLeft, Package, QrCode, Copy,
+  Wallet, ArrowLeft, Package, QrCode, Copy, Clock,
 } from 'lucide-react'
 import toast from 'react-hot-toast'
 import useCartStore from '../store/cartStore'
@@ -108,6 +108,24 @@ export default function CheckoutPage() {
           </div>
           <h1 className="text-2xl font-bold text-gray-900">Đặt hàng thành công!</h1>
           <p className="text-sm text-gray-500">Mã đơn hàng: <strong className="text-primary-600 font-extrabold text-base">#{orderId}</strong></p>
+        </div>
+
+        {/* Trạng thái đơn hàng + thông báo đã gửi tới shop */}
+        <div className="card p-5 border border-yellow-200 bg-yellow-50/50 space-y-2">
+          <div className="flex items-center justify-between">
+            <span className="text-sm font-bold text-gray-800 flex items-center gap-2">
+              <Clock className="w-4 h-4 text-yellow-600" /> Trạng thái đơn hàng
+            </span>
+            <span className="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1 rounded-full
+                             bg-yellow-100 text-yellow-700 border border-yellow-200">
+              <span className="w-1.5 h-1.5 rounded-full bg-yellow-400" />
+              {createdOrder.status_display || 'Chờ xác nhận'}
+            </span>
+          </div>
+          <p className="text-xs text-gray-600 leading-relaxed">
+            Đơn hàng đã được gửi tới cửa hàng để <strong>xác nhận</strong>. Theo dõi tiến trình
+            (<strong>Đã xác nhận → Đang giao → Đã giao</strong>) tại mục “Lịch sử đơn hàng”.
+          </p>
         </div>
 
         {/* Bank transfer QR */}

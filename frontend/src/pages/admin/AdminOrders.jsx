@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import {
   Search, Eye, ChevronDown, Loader2, RefreshCcw,
   ShoppingCart, X, MapPin, CreditCard, CheckCircle,
@@ -192,10 +193,14 @@ const DEMO_ORDERS = [
 
 /* ── Main ── */
 export default function AdminOrders() {
+  const [searchParams] = useSearchParams()
   const [orders,  setOrders]  = useState([])
   const [loading, setLoading] = useState(true)
   const [search,  setSearch]  = useState('')
-  const [status,  setStatus]  = useState('all')
+  const [status,  setStatus]  = useState(() => {
+    const s = searchParams.get('status')
+    return STATUS_FLOW.includes(s) ? s : 'all'
+  })
   const [selected,setSelected]= useState(null)
 
   const load = useCallback(async () => {
@@ -214,6 +219,11 @@ export default function AdminOrders() {
   }, [search, status])
 
   useEffect(() => { load() }, [load])
+
+  useEffect(() => {
+    const s = searchParams.get('status')
+    if (STATUS_FLOW.includes(s)) setStatus(s)
+  }, [searchParams])
 
   const handleStatusChange = async (id, newStatus) => {
     try {

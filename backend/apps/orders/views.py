@@ -3,13 +3,14 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 from django.db import transaction
 
-from .models import CartItem, Order
+from .models import CartItem, Order, Notification
 from .serializers import (
     CartItemSerializer,
     CartItemUpdateSerializer,
     OrderSerializer,
     CreateOrderSerializer,
     UpdateOrderStatusSerializer,
+    NotificationSerializer,
 )
 from apps.accounts.permissions import IsAdmin, IsOwnerOrAdmin
 
@@ -246,6 +247,18 @@ class OrderCreateView(generics.CreateAPIView):
         serializer = self.get_serializer(data=request.data)
         serializer.is_valid(raise_exception=True)
         order = serializer.save()
+
+        # Gửi thông báo tới admin để xác nhận đơn hàng mới
+        Notification.objects.create(
+            kind=Notification.Kind.NEW_ORDER,
+            title=f'Đơn hàng mới #{order.id} cần xác nhận',
+            message=(
+                f'{order.shipping_full_name} ({order.shipping_phone}) vừa đặt đơn '
+                f'{order.final_total:,.0f}đ — {order.get_payment_method_display()}.'
+            ),
+            order=order,
+        )
+
         response_data = OrderSerializer(order, context={'request': request}).data
         response_data['message'] = f'Đặt hàng thành công! Mã đơn hàng #{order.id}.'
         return Response(response_data, status=status.HTTP_201_CREATED)
@@ -317,3 +330,44 @@ class AdminOrderDetailView(generics.RetrieveUpdateAPIView):
 
     def get_queryset(self):
         return Order.objects.prefetch_related('items').all()
+
+
+class NotificationListView(generics.ListAPIView):
+    """GET /api/v1/orders/admin/notifications/ — danh sách thông báo (admin)."""
+    serializer_class = NotificationSerializer
+    permission_classes = (IsAdmin,)
+
+    def get_queryset(self):
+        queryset = Notification.objects.select_related('order')
+        if self.request.query_params.get('unread') in ('1', 'true', 'True'):
+            queryset = queryset.filter(is_read=False)
+        limit = self.request.query_params.get('limit')
+        if limit and str(limit).isdigit():
+            queryset = queryset[: int(limit)]
+        return queryset
+
+
+class NotificationUnreadCountView(APIView):
+    """GET /api/v1/orders/admin/notifications/unread-count/ — số thông báo chưa đọc."""
+    permission_classes = (IsAdmin,)
+
+    def get(self, request):
+        return Response({'count': Notification.objects.filter(is_read=False).count()})
+
+
+class NotificationMarkReadView(APIView):
+    """POST /api/v1/orders/admin/notifications/<pk>/read/ — đánh dấu đã đọc."""
+    permission_classes = (IsAdmin,)
+
+    def post(self, request, pk):
+        Notification.objects.filter(pk=pk).update(is_read=True)
+        return Response({'ok': True})
+
+
+class NotificationReadAllView(APIView):
+    """POST /api/v1/orders/admin/notifications/read-all/ — đọc tất cả."""
+    permission_classes = (IsAdmin,)
+
+    def post(self, request):
+        updated = Notification.objects.filter(is_read=False).update(is_read=True)
+        return Response({'ok': True, 'updated': updated})

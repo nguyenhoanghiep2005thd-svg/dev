@@ -41,6 +41,19 @@ export const adminFetchOrder = (id) =>
 export const adminUpdateOrderStatus = (id, status) =>
   api.patch(`/orders/admin/${id}/`, { status }).then(r => r.data)
 
+/* ── Notifications ── */
+export const adminFetchNotifications = (params = {}) =>
+  api.get('/orders/admin/notifications/', { params }).then(r => r.data)
+
+export const adminFetchUnreadCount = () =>
+  api.get('/orders/admin/notifications/unread-count/').then(r => r.data)
+
+export const adminMarkNotificationRead = (id) =>
+  api.post(`/orders/admin/notifications/${id}/read/`).then(r => r.data)
+
+export const adminMarkAllNotificationsRead = () =>
+  api.post('/orders/admin/notifications/read-all/').then(r => r.data)
+
 /* ── Users ── */
 export const adminFetchUsers = (params = {}) =>
   api.get('/auth/admin/users/', { params: { page_size: 20, ...params } }).then(r => r.data)

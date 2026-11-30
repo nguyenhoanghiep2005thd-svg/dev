@@ -136,3 +136,33 @@ class OrderItem(models.Model):
     @property
     def subtotal(self):
         return self.price * self.quantity
+
+
+class Notification(models.Model):
+    """Thông báo dành cho quản trị viên (vd: có đơn hàng mới cần xác nhận)."""
+
+    class Kind(models.TextChoices):
+        NEW_ORDER = 'new_order', 'Đơn hàng mới'
+        STATUS_CHANGE = 'status_change', 'Cập nhật trạng thái'
+
+    kind = models.CharField(max_length=20, choices=Kind.choices, default=Kind.NEW_ORDER, verbose_name='Loại')
+    title = models.CharField(max_length=200, verbose_name='Tiêu đề')
+    message = models.TextField(blank=True, verbose_name='Nội dung')
+    order = models.ForeignKey(
+        Order,
+        on_delete=models.CASCADE,
+        null=True,
+        blank=True,
+        related_name='notifications',
+        verbose_name='Đơn hàng',
+    )
+    is_read = models.BooleanField(default=False, db_index=True, verbose_name='Đã đọc')
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        verbose_name = 'Thông báo'
+        verbose_name_plural = 'Thông báo'
+        ordering = ['-created_at']
+
+    def __str__(self):
+        return f'[{self.get_kind_display()}] {self.title}'

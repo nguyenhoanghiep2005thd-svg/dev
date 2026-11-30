@@ -1,6 +1,7 @@
 import re
+from django.db import models
 from rest_framework import serializers
-from .models import CartItem, Order, OrderItem
+from .models import CartItem, Order, OrderItem, Notification
 from apps.products.models import Product
 from apps.products.serializers import ProductListSerializer
 
@@ -174,3 +175,13 @@ class UpdateOrderStatusSerializer(serializers.ModelSerializer):
     class Meta:
         model = Order
         fields = ('status',)
+
+
+class NotificationSerializer(serializers.ModelSerializer):
+    kind_display = serializers.CharField(source='get_kind_display', read_only=True)
+    order_id = serializers.IntegerField(source='order.id', read_only=True, allow_null=True)
+
+    class Meta:
+        model = Notification
+        fields = ('id', 'kind', 'kind_display', 'title', 'message', 'order_id', 'is_read', 'created_at')
+        read_only_fields = fields

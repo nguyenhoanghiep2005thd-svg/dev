@@ -5,6 +5,8 @@ from .views import (
     OrderListView, OrderCreateView, OrderDetailView,
     OrderCancelView, AdminOrderListView, AdminOrderDetailView,
     ValidateCouponView,
+    NotificationListView, NotificationUnreadCountView,
+    NotificationMarkReadView, NotificationReadAllView,
 )
 from .views_admin import AdminDashboardStatsView
 
@@ -26,6 +28,10 @@ urlpatterns = [
 
     # Admin orders & stats
     path('admin/', AdminOrderListView.as_view(), name='admin-order-list'),
+    path('admin/notifications/', NotificationListView.as_view(), name='admin-notifications'),
+    path('admin/notifications/unread-count/', NotificationUnreadCountView.as_view(), name='admin-notifications-unread'),
+    path('admin/notifications/read-all/', NotificationReadAllView.as_view(), name='admin-notifications-read-all'),
+    path('admin/notifications/<int:pk>/read/', NotificationMarkReadView.as_view(), name='admin-notification-read'),
     path('admin/<int:pk>/', AdminOrderDetailView.as_view(), name='admin-order-detail'),
     path('admin/stats/', AdminDashboardStatsView.as_view(), name='admin-stats'),
 ]
