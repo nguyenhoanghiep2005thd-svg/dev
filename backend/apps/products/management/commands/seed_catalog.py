@@ -61,6 +61,95 @@ CATALOG = [
     ('Realme 11', 'Realme', 'Giá rẻ', 5290000, 4690000, 140),
     ('Realme C67', 'Realme', 'Giá rẻ', 4290000, 3790000, 175),
     ('Realme GT 5', 'Realme', 'Cao cấp', 13990000, 11990000, 40),
+
+    # ── Apple ──
+    ('iPhone 15 Pro Max', 'Apple', 'Cao cấp', 34990000, 32990000, 40),
+    ('iPhone 15 Plus', 'Apple', 'Cao cấp', 25990000, 23990000, 30),
+    ('iPhone 15', 'Apple', 'Cao cấp', 22990000, 20990000, 55),
+    ('iPhone 13 Pro Max', 'Apple', 'Cao cấp', 21990000, 18990000, 25),
+
+    # ── Samsung ──
+    ('Samsung Galaxy S24 Ultra', 'Samsung', 'Cao cấp', 33990000, 30990000, 28),
+    ('Samsung Galaxy S24+', 'Samsung', 'Cao cấp', 27990000, 24990000, 30),
+    ('Samsung Galaxy S24', 'Samsung', 'Cao cấp', 22990000, 19990000, 40),
+    ('Samsung Galaxy A55', 'Samsung', 'Tầm trung', 9990000, 8990000, 95),
+    ('Samsung Galaxy A25', 'Samsung', 'Tầm trung', 6490000, 5790000, 120),
+    ('Samsung Galaxy A05', 'Samsung', 'Giá rẻ', 3290000, 2890000, 190),
+
+    # ── Xiaomi ──
+    ('Xiaomi 14 Ultra', 'Xiaomi', 'Cao cấp', 27990000, 25990000, 22),
+    ('Xiaomi 14', 'Xiaomi', 'Cao cấp', 19990000, 17990000, 38),
+    ('Xiaomi Redmi Note 13', 'Xiaomi', 'Tầm trung', 5490000, 4890000, 140),
+    ('Xiaomi Redmi 13C', 'Xiaomi', 'Giá rẻ', 3290000, 2890000, 200),
+    ('POCO F5 Pro', 'Xiaomi', 'Cao cấp', 10990000, 9990000, 60),
+    ('POCO X5 Pro', 'Xiaomi', 'Tầm trung', 6990000, 6190000, 90),
+
+    # ── OPPO ──
+    ('OPPO Reno 12', 'OPPO', 'Tầm trung', 12990000, 11990000, 65),
+    ('OPPO Reno 11F', 'OPPO', 'Tầm trung', 8990000, 7990000, 80),
+    ('OPPO A79', 'OPPO', 'Tầm trung', 5990000, 5290000, 110),
+    ('OPPO A58', 'OPPO', 'Giá rẻ', 4990000, 4490000, 130),
+
+    # ── Vivo ──
+    ('Vivo X90 Pro', 'Vivo', 'Cao cấp', 19990000, 17990000, 30),
+    ('Vivo V29e', 'Vivo', 'Tầm trung', 8990000, 7990000, 75),
+    ('Vivo Y17s', 'Vivo', 'Giá rẻ', 3990000, 3490000, 160),
+
+    # ── Realme ──
+    ('Realme 12+ 5G', 'Realme', 'Tầm trung', 7990000, 7190000, 90),
+    ('Realme 11 Pro', 'Realme', 'Tầm trung', 7490000, 6790000, 100),
+    ('Realme Narzo 60', 'Realme', 'Giá rẻ', 4990000, 4390000, 130),
+    ('Realme GT 6', 'Realme', 'Cao cấp', 14990000, 13990000, 40),
+
+    # ── Google ──
+    ('Google Pixel 8 Pro', 'Google', 'Cao cấp', 24990000, 22990000, 25),
+    ('Google Pixel 8', 'Google', 'Cao cấp', 18990000, 16990000, 35),
+    ('Google Pixel 7a', 'Google', 'Tầm trung', 11990000, 10490000, 50),
+    ('Google Pixel 7 Pro', 'Google', 'Cao cấp', 19990000, 17990000, 20),
+
+    # ── Honor ──
+    ('Honor Magic 6 Pro', 'Honor', 'Cao cấp', 22990000, 20990000, 22),
+    ('Honor 90', 'Honor', 'Tầm trung', 9990000, 8990000, 60),
+    ('Honor X9b', 'Honor', 'Tầm trung', 7490000, 6790000, 90),
+    ('Honor X7b', 'Honor', 'Giá rẻ', 4290000, 3790000, 140),
+
+    # ── Motorola ──
+    ('Motorola Edge 50 Pro', 'Motorola', 'Tầm trung', 12990000, 11490000, 45),
+    ('Motorola Edge 40', 'Motorola', 'Tầm trung', 10990000, 9490000, 40),
+    ('Motorola G84', 'Motorola', 'Tầm trung', 6490000, 5790000, 95),
+    ('Motorola G24', 'Motorola', 'Giá rẻ', 3490000, 2990000, 160),
+
+    # ── OnePlus ──
+    ('OnePlus 12', 'OnePlus', 'Cao cấp', 20990000, 18990000, 30),
+    ('OnePlus 12R', 'OnePlus', 'Cao cấp', 14990000, 13490000, 40),
+    ('OnePlus Nord 3', 'OnePlus', 'Tầm trung', 10990000, 9690000, 55),
+    ('OnePlus Nord CE 4', 'OnePlus', 'Tầm trung', 8490000, 7690000, 70),
+
+    # ── Nothing ──
+    ('Nothing Phone (2)', 'Nothing', 'Cao cấp', 15990000, 13990000, 35),
+    ('Nothing Phone (2a)', 'Nothing', 'Tầm trung', 8990000, 7990000, 80),
+    ('Nothing Phone (1)', 'Nothing', 'Tầm trung', 9990000, 8490000, 45),
+    ('CMF Phone 1', 'Nothing', 'Giá rẻ', 4990000, 4290000, 120),
+
+    # ── Asus ──
+    ('Asus ROG Phone 8', 'Asus', 'Cao cấp', 27990000, 25990000, 18),
+    ('Asus Zenfone 10', 'Asus', 'Cao cấp', 14990000, 12990000, 30),
+    ('Asus ROG Phone 7', 'Asus', 'Cao cấp', 21990000, 18990000, 20),
+
+    # ── Nokia ──
+    ('Nokia X30', 'Nokia', 'Tầm trung', 7990000, 6990000, 60),
+    ('Nokia G42', 'Nokia', 'Giá rẻ', 4490000, 3890000, 130),
+    ('Nokia C32', 'Nokia', 'Giá rẻ', 2990000, 2590000, 180),
+
+    # ── Tecno ──
+    ('Tecno Camon 20 Pro', 'Tecno', 'Tầm trung', 5990000, 5290000, 110),
+    ('Tecno Pova 5 Pro', 'Tecno', 'Giá rẻ', 4490000, 3890000, 150),
+    ('Tecno Spark 20', 'Tecno', 'Giá rẻ', 2990000, 2590000, 200),
+
+    # ── Infinix ──
+    ('Infinix Note 40 Pro', 'Infinix', 'Tầm trung', 6490000, 5790000, 100),
+    ('Infinix Zero 30', 'Infinix', 'Tầm trung', 7490000, 6690000, 85),
+    ('Infinix Hot 40', 'Infinix', 'Giá rẻ', 3490000, 2990000, 170),
 ]
 
 CHIPS = ['Snapdragon 8 Gen 3', 'Snapdragon 7 Gen 3', 'Dimensity 9200+', 'Exynos 2400', 'Apple A17 Pro', 'Apple A16 Bionic', 'Helio G99']
@@ -103,13 +192,21 @@ class Command(BaseCommand):
             categories[name], _ = Category.objects.get_or_create(name=name)
 
         created = 0
+        used_slugs = set(Product.objects.values_list('slug', flat=True))
         for name, brand_name, cat_name, price, sale_price, stock in CATALOG:
             if Product.objects.filter(name=name).exists():
                 continue
             specs = build_specs(rng)
+            base_slug = slugify(name)
+            slug = base_slug
+            n = 2
+            while slug in used_slugs:
+                slug = f'{base_slug}-{n}'
+                n += 1
+            used_slugs.add(slug)
             Product.objects.create(
                 name=name,
-                slug=slugify(name),
+                slug=slug,
                 brand=brands[brand_name],
                 category=categories[cat_name],
                 price=price,
