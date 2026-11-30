@@ -5,12 +5,15 @@ import {
   Heart, Share2, ShieldCheck, Truck, RefreshCcw, Award,
   Smartphone, Cpu, Battery, Camera, Monitor, Weight,
   Droplets, CheckCircle, XCircle, ThumbsUp, MessageSquare,
-  ChevronDown, ChevronUp, Home,
+  ChevronDown, ChevronUp, Home, Clock, Loader2,
 } from 'lucide-react'
 import toast from 'react-hot-toast'
 import { useCart } from '../hooks/useCart'
 import useAuthStore from '../store/authStore'
-import { products } from '../data/mockData'
+import { products as mockProducts } from '../data/mockData'
+import { fetchProductDetail, fetchProducts } from '../services/productService'
+import { trackView, fetchRelated, fetchRecentlyViewed } from '../services/analyticsService'
+import { useSessionKey } from '../hooks/useSessionKey'
 import ProductCard from '../components/product/ProductCard'
 
 /* ── Helpers ──────────────────────────────────────────────────────────────── */
@@ -154,10 +157,15 @@ export default function ProductDetailPage() {
   const navigate    = useNavigate()
   const { addItem, isAuthenticated: isAuth } = useCart()
   const { isAuthenticated } = useAuthStore()
+  const sessionKey  = useSessionKey()
 
-  const product = products.find(p => String(p.id) === String(id))
+  /* ── Data từ API ── */
+  const [product,        setProduct]        = useState(null)
+  const [loading,        setLoading]        = useState(true)
+  const [related,        setRelated]        = useState([])
+  const [recentlyViewed, setRecentlyViewed] = useState([])
 
-  /* ── State ── */
+  /* ── State UI ── */
   const [activeImg,      setActiveImg]      = useState(0)
   const [selectedColor,  setSelectedColor]  = useState(null)
   const [selectedStorage,setSelectedStorage]= useState(null)
@@ -169,6 +177,70 @@ export default function ProductDetailPage() {
   const [newReview,      setNewReview]      = useState({ rating: 0, text: '', hover: 0 })
   const [showReviewForm, setShowReviewForm] = useState(false)
 
+  /* Tải chi tiết sản phẩm (fallback mock nếu backend lỗi) */
+  useEffect(() => {
+    let alive = true
+    setLoading(true)
+    setProduct(null)
+    setActiveImg(0)
+    fetchProductDetail(id)
+      .then((data) => {
+        if (!alive) return
+        setProduct({
+          ...data,
+          brand_name: data.brand?.name || data.brand_name || '',
+          brand_slug: data.brand?.slug || (data.brand?.name || '').toLowerCase(),
+        })
+      })
+      .catch(() => {
+        if (!alive) return
+        setProduct(mockProducts.find(p => String(p.id) === String(id)) || null)
+      })
+      .finally(() => { if (alive) setLoading(false) })
+    return () => { alive = false }
+  }, [id])
+
+  /* Ghi nhận lượt xem */
+  useEffect(() => {
+    if (!product?.id) return
+    const source = new URLSearchParams(window.location.search).get('src') || 'direct'
+    trackView(product.id, source, sessionKey)
+  }, [product?.id, sessionKey])
+
+  /* Sản phẩm liên quan: ưu tiên gợi ý đồng xem, fallback cùng hãng */
+  useEffect(() => {
+    if (!product?.id) return
+    let alive = true
+    fetchRelated(product.id, 4)
+      .then(async (list) => {
+        if (!alive) return
+        let items = Array.isArray(list) ? list.filter(p => p.id !== product.id) : []
+        if (!items.length) {
+          const r = await fetchProducts({ brand_slug: product.brand_slug, page_size: 6 }).catch(() => null)
+          const arr = (Array.isArray(r) ? r : r?.results ?? []).filter(p => p.id !== product.id)
+          items = arr
+        }
+        if (alive) setRelated(items.slice(0, 4))
+      })
+      .catch(() => {})
+    return () => { alive = false }
+  }, [product?.id, product?.brand_slug])
+
+  /* Đã xem gần đây (trễ 400ms để lượt xem hiện tại kịp ghi nhận) */
+  useEffect(() => {
+    if (!product?.id) return
+    let alive = true
+    const t = setTimeout(() => {
+      fetchRecentlyViewed(sessionKey, 8).then((list) => {
+        if (alive) {
+          setRecentlyViewed((Array.isArray(list) ? list : [])
+            .filter(p => p.id !== product.id).slice(0, 6))
+        }
+      })
+    }, 400)
+    return () => { alive = false; clearTimeout(t) }
+  }, [product?.id, sessionKey])
+
   /* Khởi tạo lựa chọn mặc định */
   useEffect(() => {
     if (product) {
@@ -178,6 +250,13 @@ export default function ProductDetailPage() {
       if (Array.isArray(storages) && storages.length) setSelectedStorage(storages[0])
     }
   }, [product?.id]) // eslint-disable-line
+
+  if (loading) return (
+    <div className="min-h-screen flex flex-col items-center justify-center gap-4 text-gray-400">
+      <Loader2 className="w-8 h-8 animate-spin text-primary-500" />
+      <p className="text-sm">Đang tải sản phẩm...</p>
+    </div>
+  )
 
   if (!product) return (
     <div className="min-h-screen flex flex-col items-center justify-center gap-5">
@@ -211,18 +290,29 @@ export default function ProductDetailPage() {
     .filter(([k]) => k !== 'storage' && k !== 'colors')
   const visibleSpecs  = showAllSpecs ? specEntries : specEntries.slice(0, 6)
 
-  const related = products
-    .filter(p => p.brand_id === product.brand_id && p.id !== product.id)
-    .slice(0, 4)
+  /* Đánh giá: dùng review thật từ API, fallback dữ liệu mẫu */
+  const REVIEWS = (product.reviews || []).length
+    ? product.reviews.map((r) => ({
+        id: r.id,
+        name: r.user_name || 'Khách hàng',
+        avatar: r.user_avatar || 'K',
+        rating: r.rating,
+        date: r.created_at ? new Date(r.created_at).toLocaleDateString('vi-VN') : '',
+        color: r.color,
+        storage: r.storage,
+        verified: true,
+        likes: r.likes || 0,
+        text: r.comment,
+      }))
+    : MOCK_REVIEWS
 
-  /* Rating summary */
-  const avgRating   = (MOCK_REVIEWS.reduce((s, r) => s + r.rating, 0) / MOCK_REVIEWS.length).toFixed(1)
+  const avgRating   = (REVIEWS.reduce((s, r) => s + r.rating, 0) / REVIEWS.length).toFixed(1)
   const ratingDist  = [5,4,3,2,1].map(s => ({
-    star: s, count: MOCK_REVIEWS.filter(r => r.rating === s).length,
+    star: s, count: REVIEWS.filter(r => r.rating === s).length,
   }))
   const filteredReviews = reviewFilter === 'all'
-    ? MOCK_REVIEWS
-    : MOCK_REVIEWS.filter(r => r.rating === Number(reviewFilter))
+    ? REVIEWS
+    : REVIEWS.filter(r => r.rating === Number(reviewFilter))
 
   /* ── Actions ── */
   const handleAddToCart = async () => {
@@ -418,7 +508,7 @@ export default function ProductDetailPage() {
                   <span className="text-sm text-primary-600 font-semibold group-hover:underline">
                     {avgRating}
                   </span>
-                  <span className="text-sm text-gray-400">({MOCK_REVIEWS.length} đánh giá)</span>
+                  <span className="text-sm text-gray-400">({REVIEWS.length} đánh giá)</span>
                 </button>
 
                 <span className="text-gray-200">|</span>
@@ -618,7 +708,7 @@ export default function ProductDetailPage() {
             {[
               { key: 'specs',   label: 'Thông số kỹ thuật' },
               { key: 'desc',    label: 'Mô tả sản phẩm' },
-              { key: 'reviews', label: `Đánh giá (${MOCK_REVIEWS.length})` },
+              { key: 'reviews', label: `Đánh giá (${REVIEWS.length})` },
             ].map(t => (
               <button
                 key={t.key}
@@ -756,14 +846,14 @@ export default function ProductDetailPage() {
                     <span className="text-6xl font-extrabold text-gray-900">{avgRating}</span>
                     <Stars value={Math.round(Number(avgRating))} size="md" />
                     <span className="text-sm text-gray-500 mt-1">
-                      {MOCK_REVIEWS.length} đánh giá
+                      {REVIEWS.length} đánh giá
                     </span>
                   </div>
 
                   {/* Distribution */}
                   <div className="flex-1 space-y-1.5">
                     {ratingDist.map(({ star, count }) => (
-                      <RatingBar key={star} star={star} count={count} total={MOCK_REVIEWS.length} />
+                      <RatingBar key={star} star={star} count={count} total={REVIEWS.length} />
                     ))}
                   </div>
                 </div>
@@ -869,14 +959,18 @@ export default function ProductDetailPage() {
         </div>
 
         {/* ════════════════════════════════════════════════
-            PHẦN 3: Sản phẩm liên quan
+            PHẦN 3: Khách hàng cũng xem (gợi ý theo hành vi)
         ════════════════════════════════════════════════ */}
         {related.length > 0 && (
-          <section>
+          <section className="mb-10">
             <div className="flex items-center justify-between mb-5">
-              <h2 className="section-title">Sản phẩm cùng hãng</h2>
+              <h2 className="section-title">
+                <span className="inline-flex items-center gap-2">
+                  <SparklesIcon /> Khách hàng cũng xem
+                </span>
+              </h2>
               <Link
-                to={`/products?brand_slug=${product.brand_name.toLowerCase()}`}
+                to="/products"
                 className="text-sm font-semibold text-primary-600 hover:text-primary-700
                            flex items-center gap-1"
               >
@@ -888,7 +982,29 @@ export default function ProductDetailPage() {
             </div>
           </section>
         )}
+
+        {/* ════════════════════════════════════════════════
+            PHẦN 4: Đã xem gần đây
+        ════════════════════════════════════════════════ */}
+        {recentlyViewed.length > 0 && (
+          <section>
+            <div className="flex items-center justify-between mb-5">
+              <h2 className="section-title">
+                <span className="inline-flex items-center gap-2">
+                  <Clock className="w-5 h-5 text-primary-500" /> Đã xem gần đây
+                </span>
+              </h2>
+            </div>
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+              {recentlyViewed.map(p => <ProductCard key={p.id} product={p} />)}
+            </div>
+          </section>
+        )}
       </div>
     </div>
   )
+}
+
+function SparklesIcon() {
+  return <Star className="w-5 h-5 text-amber-400 fill-amber-300" />
 }

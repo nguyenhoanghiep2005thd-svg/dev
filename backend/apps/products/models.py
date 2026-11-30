@@ -77,6 +77,7 @@ class Product(models.Model):
         verbose_name='Giá khuyến mãi (VNĐ)',
     )
     stock = models.PositiveIntegerField(default=0, verbose_name='Tồn kho')
+    view_count = models.PositiveBigIntegerField(default=0, db_index=True, verbose_name='Lượt xem')
     image_url = models.URLField(blank=True, max_length=500, verbose_name='URL ảnh')
     specs = models.JSONField(default=dict, blank=True, verbose_name='Thông số kỹ thuật')
     is_active = models.BooleanField(default=True, verbose_name='Hiển thị')

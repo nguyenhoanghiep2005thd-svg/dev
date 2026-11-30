@@ -21,6 +21,7 @@ import AdminDashboard from './pages/admin/AdminDashboard'
 import AdminProducts  from './pages/admin/AdminProducts'
 import AdminOrders    from './pages/admin/AdminOrders'
 import AdminUsers     from './pages/admin/AdminUsers'
+import AdminAnalytics from './pages/admin/AdminAnalytics'
 
 export default function App() {
   return (
@@ -50,6 +51,7 @@ export default function App() {
         }
       >
         <Route index          element={<AdminDashboard />} />
+        <Route path="analytics" element={<AdminAnalytics />} />
         <Route path="products" element={<AdminProducts />} />
         <Route path="orders"   element={<AdminOrders />} />
         <Route path="users"    element={<AdminUsers />} />

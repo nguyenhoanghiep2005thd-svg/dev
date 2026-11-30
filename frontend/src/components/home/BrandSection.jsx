@@ -1,5 +1,18 @@
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { brands } from '../../data/mockData'
+import { fetchBrands } from '../../services/productService'
+import { brands as mockBrands } from '../../data/mockData'
+
+// Bảng màu thương hiệu
+const BRAND_STYLE = {
+  Apple:   { color: '#1d1d1f', bg: '#f5f5f7' },
+  Samsung: { color: '#1428a0', bg: '#e8eaf6' },
+  Xiaomi:  { color: '#ff6900', bg: '#fff3e0' },
+  OPPO:    { color: '#1a1a2e', bg: '#e8f5e9' },
+  Vivo:    { color: '#415fff', bg: '#e3f2fd' },
+  Realme:  { color: '#ffc915', bg: '#fffde7' },
+  Google:  { color: '#4285f4', bg: '#e8f0fe' },
+}
 
 // SVG logos inline để không cần file ảnh ngoài
 const BrandLogo = ({ name }) => {
@@ -29,6 +42,11 @@ const BrandLogo = ({ name }) => {
         <text x="0" y="24" fontSize="22" fontWeight="700" fontFamily="Arial">vivo</text>
       </svg>
     ),
+    Realme: (
+      <svg viewBox="0 0 90 30" className="w-16 h-7" fill="currentColor">
+        <text x="0" y="24" fontSize="21" fontWeight="700" fontFamily="Arial">realme</text>
+      </svg>
+    ),
     Google: (
       <svg viewBox="0 0 74 24" className="w-16 h-6">
         <text x="0" y="20" fontSize="20" fontWeight="700" fontFamily="Arial" fill="#4285F4">G</text>
@@ -44,6 +62,24 @@ const BrandLogo = ({ name }) => {
 }
 
 export default function BrandSection() {
+  const [brands, setBrands] = useState(mockBrands)
+
+  useEffect(() => {
+    fetchBrands()
+      .then((data) => {
+        const list = Array.isArray(data) ? data : data?.results ?? []
+        if (list.length) {
+          setBrands(list.map((b) => ({
+            id: b.id,
+            name: b.name,
+            slug: b.slug,
+            count: b.product_count,
+          })))
+        }
+      })
+      .catch(() => {})
+  }, [])
+
   return (
     <section className="py-12 bg-gray-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -56,24 +92,26 @@ export default function BrandSection() {
 
         {/* Brand grid */}
         <div className="grid grid-cols-3 sm:grid-cols-6 gap-3">
-          {brands.map((brand) => (
-            <Link
-              key={brand.id}
-              to={`/products?brand_slug=${brand.slug}`}
-              className="group card flex flex-col items-center justify-center gap-3 p-5 hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200"
-            >
-              {/* Logo container */}
-              <div
-                className="w-14 h-14 rounded-2xl flex items-center justify-center transition-transform group-hover:scale-110"
-                style={{ backgroundColor: brand.bg, color: brand.color }}
+          {brands.map((brand) => {
+            const style = BRAND_STYLE[brand.name] || { color: '#374151', bg: '#f3f4f6' }
+            return (
+              <Link
+                key={brand.id ?? brand.slug}
+                to={`/products?brand_slug=${brand.slug}`}
+                className="group card flex flex-col items-center justify-center gap-3 p-5 hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200"
               >
-                <BrandLogo name={brand.name} />
-              </div>
-              <span className="text-xs font-semibold text-gray-700 group-hover:text-primary-600 transition-colors">
-                {brand.name}
-              </span>
-            </Link>
-          ))}
+                <div
+                  className="w-14 h-14 rounded-2xl flex items-center justify-center transition-transform group-hover:scale-110"
+                  style={{ backgroundColor: style.bg, color: style.color }}
+                >
+                  <BrandLogo name={brand.name} />
+                </div>
+                <span className="text-xs font-semibold text-gray-700 group-hover:text-primary-600 transition-colors">
+                  {brand.name}
+                </span>
+              </Link>
+            )
+          })}
         </div>
       </div>
     </section>

@@ -52,7 +52,7 @@ class ProductListCreateView(generics.ListCreateAPIView):
     parser_classes = (MultiPartParser, FormParser, JSONParser)
     filterset_class = ProductFilter
     search_fields = ('name', 'description', 'brand__name')
-    ordering_fields = ('price', 'created_at', 'name')
+    ordering_fields = ('price', 'created_at', 'name', 'view_count')
     ordering = ('-created_at',)
 
     def get_queryset(self):

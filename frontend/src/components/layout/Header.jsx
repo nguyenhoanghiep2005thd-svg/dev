@@ -8,6 +8,12 @@ import useCartStore from '../../store/cartStore'
 import useWishlistStore from '../../store/wishlistStore'
 import useAuthStore from '../../store/authStore'
 import toast from 'react-hot-toast'
+import { fetchProducts } from '../../services/productService'
+import { fetchTrendingSearches, logSearch } from '../../services/analyticsService'
+import { useSessionKey } from '../../hooks/useSessionKey'
+
+const fmtPrice = (n) =>
+  new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND', maximumFractionDigits: 0 }).format(Number(n || 0))
 
 const navLinks = [
   { label: 'Trang chủ', to: '/' },
@@ -27,6 +33,33 @@ export default function Header() {
   const openCart   = useCartStore((s) => s.openCart)
   const wishlistCount = useWishlistStore((s) => s.totalItems())
   const { user, isAuthenticated, logout } = useAuthStore()
+  const sessionKey = useSessionKey()
+
+  /* ── Gợi ý tìm kiếm ── */
+  const [showSuggest,     setShowSuggest]     = useState(false)
+  const [suggestSearches, setSuggestSearches] = useState([])
+  const [suggestProducts, setSuggestProducts] = useState([])
+  const [loadingSuggest,  setLoadingSuggest]  = useState(false)
+  const searchWrapRef = useRef(null)
+  const debounceRef   = useRef(null)
+
+  useEffect(() => {
+    fetchTrendingSearches(7, 8).then((d) => setSuggestSearches(Array.isArray(d) ? d : []))
+  }, [])
+
+  useEffect(() => {
+    const q = searchQuery.trim()
+    if (!q) { setSuggestProducts([]); setLoadingSuggest(false); return }
+    setLoadingSuggest(true)
+    clearTimeout(debounceRef.current)
+    debounceRef.current = setTimeout(() => {
+      fetchProducts({ search: q, page_size: 5 })
+        .then((r) => setSuggestProducts(Array.isArray(r) ? r : r?.results ?? []))
+        .catch(() => setSuggestProducts([]))
+        .finally(() => setLoadingSuggest(false))
+    }, 250)
+    return () => clearTimeout(debounceRef.current)
+  }, [searchQuery])
 
   useEffect(() => {
     const handler = () => setScrolled(window.scrollY > 10)
@@ -39,6 +72,9 @@ export default function Header() {
       if (userMenuRef.current && !userMenuRef.current.contains(e.target)) {
         setUserMenuOpen(false)
       }
+      if (searchWrapRef.current && !searchWrapRef.current.contains(e.target)) {
+        setShowSuggest(false)
+      }
     }
     document.addEventListener('mousedown', handler)
     return () => document.removeEventListener('mousedown', handler)
@@ -48,9 +84,12 @@ export default function Header() {
 
   const handleSearch = (e) => {
     e.preventDefault()
-    if (searchQuery.trim()) {
-      navigate(`/products?search=${encodeURIComponent(searchQuery.trim())}`)
+    const q = searchQuery.trim()
+    if (q) {
+      logSearch(q, sessionKey, suggestProducts.length)
+      navigate(`/products?search=${encodeURIComponent(q)}`)
       setSearchQuery('')
+      setShowSuggest(false)
     }
   }
 
@@ -105,15 +144,71 @@ export default function Header() {
 
           {/* Search Bar */}
           <form onSubmit={handleSearch} className="flex-1 max-w-xl hidden md:flex">
-            <div className="relative w-full">
+            <div className="relative w-full" ref={searchWrapRef}>
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
+                onFocus={() => setShowSuggest(true)}
                 placeholder="Tìm kiếm iPhone, Samsung, Xiaomi..."
                 className="input pl-10 pr-4 h-10 bg-gray-50 border-gray-200 text-sm focus:bg-white"
               />
+
+              {showSuggest && (
+                <div className="absolute top-full left-0 right-0 mt-1.5 bg-white rounded-xl shadow-xl border border-gray-100 z-50 overflow-hidden animate-fade-in">
+                  {searchQuery.trim() ? (
+                    suggestProducts.length > 0 ? (
+                      <div className="py-1">
+                        <p className="px-3 pt-1.5 pb-1 text-[11px] uppercase tracking-wide text-gray-400 font-semibold">Sản phẩm</p>
+                        {suggestProducts.map((p) => (
+                          <Link
+                            key={p.id}
+                            to={`/products/${p.id}`}
+                            onClick={() => { setShowSuggest(false); setSearchQuery('') }}
+                            className="flex items-center gap-2.5 px-3 py-2 hover:bg-gray-50 transition-colors"
+                          >
+                            <img
+                              src={p.primary_image || `https://placehold.co/64x64/f5f5f5/999?text=${encodeURIComponent(p.name || 'SP')}`}
+                              alt={p.name}
+                              className="w-9 h-9 object-contain rounded bg-gray-50 flex-shrink-0"
+                            />
+                            <div className="min-w-0 flex-1">
+                              <p className="text-sm text-gray-800 truncate">{p.name}</p>
+                              <p className="text-xs text-red-600 font-semibold">{fmtPrice(p.current_price ?? p.price)}</p>
+                            </div>
+                          </Link>
+                        ))}
+                      </div>
+                    ) : (
+                      <div className="px-3 py-3 text-sm text-gray-400">
+                        {loadingSuggest ? 'Đang tìm...' : `Không có gợi ý — nhấn Enter để tìm "${searchQuery.trim()}"`}
+                      </div>
+                    )
+                  ) : (
+                    <div className="p-3">
+                      <p className="text-[11px] uppercase tracking-wide text-gray-400 font-semibold mb-2">Xu hướng tìm kiếm</p>
+                      <div className="flex flex-wrap gap-1.5">
+                        {suggestSearches.map((s, i) => {
+                          const kw = typeof s === 'string' ? s : s.keyword
+                          return (
+                            <button
+                              key={`${kw}-${i}`}
+                              type="button"
+                              onClick={() => { setSearchQuery(kw); setShowSuggest(true) }}
+                              className="text-xs bg-gray-50 hover:bg-primary-50 text-gray-600 hover:text-primary-700
+                                         border border-gray-200 hover:border-primary-200 px-2.5 py-1 rounded-full transition-colors"
+                            >
+                              {kw}
+                            </button>
+                          )
+                        })}
+                        {!suggestSearches.length && <span className="text-xs text-gray-400">Nhập từ khoá để tìm kiếm</span>}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              )}
             </div>
           </form>
 

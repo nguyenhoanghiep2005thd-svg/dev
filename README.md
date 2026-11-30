@@ -12,7 +12,8 @@ d:/devops/
 │   ├── apps/
 │   │   ├── accounts/         # Quản lý người dùng, JWT Authentication, phân quyền Admin
 │   │   ├── products/         # Sản phẩm, hãng, danh mục, hình ảnh, đánh giá & nhận xét (Reviews)
-│   │   └── orders/           # Giỏ hàng biến thể, đơn hàng, mã giảm giá (Coupons), thống kê doanh thu
+│   │   ├── orders/           # Giỏ hàng biến thể, đơn hàng, mã giảm giá (Coupons), thống kê doanh thu
+│   │   └── analytics/        # Theo dõi lượt xem (ProductView), từ khóa tìm kiếm (SearchLog), gợi ý & thống kê hành vi
 │   ├── config/               # Cấu hình Django (base.py, dev.py, prod.py, urls.py)
 │   ├── Dockerfile            # Multi-stage Dockerfile chạy production
 │   └── requirements.txt      # Thư viện Python (Django, DRF, JWT, WhiteNoise, PostgreSQL...)
@@ -53,7 +54,16 @@ d:/devops/
 - **Theo dõi đơn hàng (Timeline Stepper)**: Tiến trình 4 bước trực quan: *Chờ xác nhận → Đã xác nhận → Đang giao → Đã giao*.
 - **Mua lại (Re-order)**: Nút mua lại đơn hàng cũ nhanh chóng chỉ bằng 1 thao tác.
 
-### 2. Phía Quản Trị Viên (Admin Dashboard):
+### 2. Cá nhân hóa & Phân tích hành vi (Analytics-driven):
+- **Gợi ý tìm kiếm thông minh (Search Suggestions)**: Dropdown gợi ý sản phẩm kèm ảnh & giá ngay khi gõ trên Header (debounce 250ms), kèm các từ khóa đang hot.
+- **Sản phẩm đang hot (Trending Products)**: Xếp hạng theo lượt xem thực tế, hiển thị thanh mức độ phổ biến trên trang chủ.
+- **Từ khóa thịnh hành (Trending Searches)**: Dải chip từ khóa được tìm nhiều nhất trong 7 ngày, click để tìm nhanh.
+- **Khách hàng cũng xem (Co-view Recommendations)**: Gợi ý sản phẩm dựa trên lịch sử xem chung của phiên truy cập.
+- **Đã xem gần đây (Recently Viewed)**: Lưu lịch sử xem theo phiên (session key) và hiển thị lại ở trang chi tiết sản phẩm.
+- **Ghi nhận hành vi**: Mỗi lượt xem sản phẩm và mỗi lần tìm kiếm được ghi log (nguồn truy cập, thiết bị, tham chiếu) để phục vụ phân tích.
+
+### 3. Phía Quản Trị Viên (Admin Dashboard):
+- **Bảng Phân tích (Analytics) chuyên sâu**: KPI tổng lượt xem, số phiên, số tìm kiếm, đơn hàng, doanh thu, tỷ lệ chuyển đổi; biểu đồ lượt xem theo ngày; top sản phẩm được xem nhiều; top từ khóa; phân bố thiết bị & nguồn truy cập; thống kê dung lượng database. Chọn khoảng thời gian 7/14/30/90 ngày.
 - **Thống kê doanh thu**: Biểu đồ doanh thu 7 ngày, tổng số đơn, tỷ lệ đơn hàng theo trạng thái, cảnh báo sản phẩm sắp hết hàng.
 - **Quản lý sản phẩm**: Thêm mới, chỉnh sửa thông số kỹ thuật JSON, tải lên nhiều ảnh sản phẩm, chuyển đổi trạng thái hiển thị.
 - **Quản lý đơn hàng**: Xem chi tiết đơn hàng, cập nhật trạng thái đơn (duyệt đơn, giao hàng, hủy đơn).
@@ -103,6 +113,26 @@ npm install
 npm run dev
 # → http://localhost:5173
 ```
+
+### Nạp dữ liệu mẫu & mở rộng Database (tùy chọn)
+
+```bash
+cd backend
+
+# 1) Dữ liệu cơ bản: tài khoản demo, hãng, danh mục, sản phẩm, mã giảm giá
+python manage.py seed_data
+
+# 2) Mở rộng danh mục lên ~40 sản phẩm thực tế (idempotent, chạy lại không trùng)
+python manage.py seed_catalog
+
+# 3) Sinh dữ liệu hành vi/đơn hàng lớn (dùng cho demo Analytics & tăng dung lượng DB)
+#    — target-gb: dung lượng DB mong muốn; days: khoảng thời gian trải dữ liệu
+#    — orders: số đơn hàng; customers: số khách hàng; batch: số bản ghi mỗi lần bulk insert
+USE_SQLITE=1 python manage.py seed_bulk --target-gb 3 --days 180 --orders 30000 --customers 500 --batch 12000
+# → Sinh hàng triệu ProductView + SearchLog để DB đạt ~3 GB, phục vụ biểu đồ phân tích có ý nghĩa
+```
+
+> Trên Windows, nên đặt `PYTHONUTF8=1 PYTHONIOENCODING=utf-8` trước lệnh để tránh lỗi mã hóa tiếng Việt trên console.
 
 ---
 

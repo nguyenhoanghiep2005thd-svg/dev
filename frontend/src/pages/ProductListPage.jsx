@@ -9,15 +9,17 @@ import toast from 'react-hot-toast'
 import ProductCard from '../components/product/ProductCard'
 import { useProducts } from '../hooks/useProducts'
 import useCartStore from '../store/cartStore'
+import { logSearch } from '../services/analyticsService'
+import { useSessionKey } from '../hooks/useSessionKey'
 
 // ─── Constants ────────────────────────────────────────────────────────────────
 const PAGE_SIZE = 12
 
 const SORT_OPTIONS = [
   { value: '-created_at', label: 'Mới nhất' },
+  { value: '-view_count', label: 'Xem nhiều nhất' },
   { value: 'price',       label: 'Giá: Thấp → Cao' },
   { value: '-price',      label: 'Giá: Cao → Thấp' },
-  { value: '-discount',   label: 'Giảm giá nhiều nhất' },
   { value: 'name',        label: 'Tên A → Z' },
 ]
 
@@ -276,6 +278,7 @@ export default function ProductListPage() {
   const [sidebarOpen,  setSidebarOpen]  = useState(false)
   const [viewMode,     setViewMode]     = useState('grid')
   const [searchInput,  setSearchInput]  = useState('')
+  const sessionKey = useSessionKey()
 
   // Đọc filters từ URL
   const filters = {
@@ -336,7 +339,9 @@ export default function ProductListPage() {
 
   const handleSearchSubmit = (e) => {
     e.preventDefault()
-    setParam('search', searchInput.trim())
+    const q = searchInput.trim()
+    if (q) logSearch(q, sessionKey, totalCount)
+    setParam('search', q)
   }
 
   const handlePageChange = (page) => {

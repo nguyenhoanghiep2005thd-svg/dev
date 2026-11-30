@@ -68,13 +68,14 @@ class ProductListSerializer(serializers.ModelSerializer):
     in_stock = serializers.ReadOnlyField()
     avg_rating = serializers.ReadOnlyField()
     review_count = serializers.ReadOnlyField()
+    view_count = serializers.ReadOnlyField()
 
     class Meta:
         model = Product
         fields = (
             'id', 'name', 'slug', 'brand_name', 'category_name',
             'price', 'sale_price', 'current_price', 'discount_percent',
-            'in_stock', 'primary_image', 'avg_rating', 'review_count', 'specs',
+            'in_stock', 'stock', 'primary_image', 'avg_rating', 'review_count', 'view_count', 'specs',
         )
 
     def get_primary_image(self, obj):
@@ -104,6 +105,7 @@ class ProductDetailSerializer(serializers.ModelSerializer):
     in_stock = serializers.ReadOnlyField()
     avg_rating = serializers.ReadOnlyField()
     review_count = serializers.ReadOnlyField()
+    view_count = serializers.ReadOnlyField()
 
     class Meta:
         model = Product
@@ -111,7 +113,7 @@ class ProductDetailSerializer(serializers.ModelSerializer):
             'id', 'name', 'slug', 'brand', 'brand_id', 'category', 'category_id',
             'description', 'price', 'sale_price', 'current_price', 'discount_percent',
             'stock', 'in_stock', 'specs', 'is_active', 'image_url', 'primary_image',
-            'images', 'reviews', 'avg_rating', 'review_count', 'created_at', 'updated_at',
+            'images', 'reviews', 'avg_rating', 'review_count', 'view_count', 'created_at', 'updated_at',
         )
         read_only_fields = ('slug', 'created_at', 'updated_at')
 

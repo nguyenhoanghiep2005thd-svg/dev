@@ -1,5 +1,7 @@
 # ── Python / Django ─────────────────────────────────────────
 __pycache__/
+venv/
+.venv/
 *.py[cod]
 *.pyo
 *.pyd

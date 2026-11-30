@@ -9,10 +9,11 @@ import useAuthStore from '../../store/authStore'
 import toast from 'react-hot-toast'
 
 const NAV = [
-  { to: '/admin',          label: 'Dashboard',      Icon: LayoutDashboard, end: true },
-  { to: '/admin/products', label: 'Sản phẩm',       Icon: Package },
-  { to: '/admin/orders',   label: 'Đơn hàng',       Icon: ShoppingCart },
-  { to: '/admin/users',    label: 'Người dùng',      Icon: Users },
+  { to: '/admin',           label: 'Dashboard',      Icon: LayoutDashboard, end: true },
+  { to: '/admin/analytics', label: 'Phân tích',       Icon: BarChart2 },
+  { to: '/admin/products',  label: 'Sản phẩm',       Icon: Package },
+  { to: '/admin/orders',    label: 'Đơn hàng',       Icon: ShoppingCart },
+  { to: '/admin/users',     label: 'Người dùng',      Icon: Users },
 ]
 
 export default function AdminLayout() {

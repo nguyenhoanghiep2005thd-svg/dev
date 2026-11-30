@@ -6,17 +6,22 @@ import NewProducts from '../components/home/NewProducts'
 import HotProducts from '../components/home/HotProducts'
 import BannerMid from '../components/home/BannerMid'
 import WhyUs from '../components/home/WhyUs'
+import TrendingSearches from '../components/home/TrendingSearches'
+import { useHomeProducts } from '../hooks/useHomeProducts'
 
 export default function HomePage() {
+  const { featured, newest, hot, brands, loading } = useHomeProducts()
+
   return (
     <div className="animate-fade-in">
       <HeroBanner />
       <PromoStrip />
       <BrandSection />
-      <FeaturedProducts />
+      <TrendingSearches />
+      <FeaturedProducts products={featured} brands={brands} loading={loading} />
       <BannerMid />
-      <NewProducts />
-      <HotProducts />
+      <NewProducts products={newest} loading={loading} />
+      <HotProducts products={hot} loading={loading} />
       <WhyUs />
     </div>
   )
