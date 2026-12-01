@@ -32,6 +32,62 @@ SELECT name FROM brands;
 
 ---
 
+## Chạy trên SQL Server (SSMS / sqlcmd)
+
+Bản script gốc dùng cú pháp PostgreSQL nên **không chạy trực tiếp trong SSMS** —
+`setval`, `TRUNCATE` nhiều bảng, `LIMIT` sẽ báo lỗi. Dùng bản chuyển sẵn trong
+[`sqlserver/`](sqlserver/):
+
+| File | Nội dung |
+|------|----------|
+| [`sqlserver/01_schema.sql`](sqlserver/01_schema.sql) | Tạo database `phonestore_db` + 11 bảng, index, trigger `updated_at` |
+| [`sqlserver/02_seed_data.sql`](sqlserver/02_seed_data.sql) | 6 hãng, 3 danh mục, 20 sản phẩm, 40 ảnh, 5 users, 3 đơn, 4 order items |
+| [`sqlserver/03_queries.sql`](sqlserver/03_queries.sql) | Các query mẫu (phân trang, thống kê, JSON ảnh, giỏ hàng) |
+
+### Trong SSMS
+
+1. Mở **01_schema.sql** → **Execute** (F5).
+2. Mở **02_seed_data.sql** → **Execute**.
+3. (Tùy chọn) mở **03_queries.sql** → **Execute** để xem query mẫu.
+
+Chạy lại từ đầu chỉ cần Execute lại `01_schema.sql` rồi `02_seed_data.sql`
+(script tự xoá bảng / xoá data cũ).
+
+### Bằng sqlcmd
+
+```bash
+sqlcmd -S . -E -C -f 65001 -i database/sqlserver/01_schema.sql
+sqlcmd -S . -E -C -f 65001 -i database/sqlserver/02_seed_data.sql
+sqlcmd -S . -E -C -f 65001 -i database/sqlserver/03_queries.sql
+```
+
+`-f 65001` để đọc đúng tiếng Việt (UTF-8). File `.sql` đã lưu UTF-8 kèm BOM và
+mọi chuỗi dùng `N'...'` nên mở bằng SSMS không bị lỗi font.
+
+### Khác biệt so với bản PostgreSQL
+
+| PostgreSQL | SQL Server |
+|-----------|------------|
+| `SERIAL` / `BIGSERIAL` | `INT` / `BIGINT` `IDENTITY(1,1)` |
+| `BOOLEAN` | `BIT` (1/0) |
+| `TIMESTAMPTZ`, `NOW()` | `DATETIME2`, `SYSUTCDATETIME()` |
+| `TEXT`, `VARCHAR(n)` | `NVARCHAR(MAX)`, `NVARCHAR(n)` |
+| `JSONB` | `NVARCHAR(MAX)` + `JSON_VALUE()` (SQL Server 2016+) |
+| `setval('x_id_seq', n)` | `DBCC CHECKIDENT (N'x', RESEED, n)` |
+| `TRUNCATE ... RESTART IDENTITY CASCADE` | `DELETE` + `DBCC CHECKIDENT (..., RESEED, 1)` |
+| `LIMIT 1` | `SELECT TOP 1` |
+| `LIMIT n OFFSET m` | `OFFSET m ROWS FETCH NEXT n ROWS ONLY` |
+| `col \|\| col` | `+` kèm `CAST` |
+| `json_agg` / `json_build_object` | `... FOR JSON PATH` |
+| Trigger `plpgsql` | Trigger `AFTER UPDATE` |
+| `CREATE INDEX ... USING GIN` | Bỏ (cần Full-Text Index riêng) |
+
+> Lưu ý: `cart_items.user_id` để `ON DELETE NO ACTION` vì SQL Server không cho
+> hai đường CASCADE cùng trỏ về `users`. Xoá user vẫn xoá sạch `cart_items`
+> qua nhánh `users → carts → cart_items`.
+
+---
+
 ## Sơ đồ quan hệ (ERD)
 
 ```
