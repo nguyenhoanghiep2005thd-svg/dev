@@ -1,11 +1,18 @@
 import { useState, useEffect } from 'react'
 import { fetchProducts, fetchBrands } from '../services/productService'
 import { fetchTrendingProducts } from '../services/analyticsService'
+import {
+  products as mockProducts,
+  brands as mockBrands,
+  featuredProducts as mockFeatured,
+  newProducts as mockNewest,
+  hotProducts as mockHot,
+} from '../data/mockData'
 
 const unwrap = (r) => (Array.isArray(r) ? r : r?.results ?? [])
 
 /**
- * Gom dữ liệu cho trang chủ từ API thật:
+ * Gom dữ liệu cho trang chủ từ API thật (fallback sang mockData nếu backend chưa chạy):
  *  - featured: sản phẩm cao cấp (giá cao) cho khối "Nổi bật"
  *  - newest:   sản phẩm mới nhất
  *  - hot:      sản phẩm thịnh hành (theo lượt xem 7 ngày, fallback tổng lượt xem)
@@ -28,10 +35,15 @@ export function useHomeProducts() {
         fetchBrands().catch(() => []),
       ])
       if (!alive) return
-      setFeatured(unwrap(feat))
-      setNewest(unwrap(nw))
-      setHot(unwrap(trending))
-      setBrands(unwrap(bs))
+      const featList = unwrap(feat)
+      const nwList = unwrap(nw)
+      const hotList = unwrap(trending)
+      const brandList = unwrap(bs)
+
+      setFeatured(featList.length ? featList : (mockFeatured.length ? mockFeatured : mockProducts))
+      setNewest(nwList.length ? nwList : (mockNewest.length ? mockNewest : mockProducts))
+      setHot(hotList.length ? hotList : (mockHot.length ? mockHot : mockProducts))
+      setBrands(brandList.length ? brandList : mockBrands)
       setLoading(false)
     })()
     return () => { alive = false }

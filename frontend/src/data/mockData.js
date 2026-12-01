@@ -1,230 +1,1051 @@
-// Dữ liệu mẫu — thay thế bằng API call khi backend sẵn sàng
+// Tự động đồng bộ từ SQL Server (phonestore_db) qua: python manage.py sync_sqlserver --export-frontend
+// Gồm 15 hãng và 20 sản phẩm dùng làm fallback khi backend offline.
 
 export const brands = [
-  { id: 1, name: 'Apple',   slug: 'apple',   logo: null, color: '#1d1d1f', bg: '#f5f5f7' },
-  { id: 2, name: 'Samsung', slug: 'samsung', logo: null, color: '#1428a0', bg: '#e8eaf6' },
-  { id: 3, name: 'Xiaomi',  slug: 'xiaomi',  logo: null, color: '#ff6900', bg: '#fff3e0' },
-  { id: 4, name: 'OPPO',    slug: 'oppo',    logo: null, color: '#1a1a2e', bg: '#e8f5e9' },
-  { id: 5, name: 'Vivo',    slug: 'vivo',    logo: null, color: '#415fff', bg: '#e3f2fd' },
-  { id: 6, name: 'Google',  slug: 'google',  logo: null, color: '#4285f4', bg: '#fce4ec' },
+  {
+    "id": 1,
+    "name": "Apple",
+    "slug": "apple",
+    "logo": null,
+    "color": "#1d1d1f",
+    "bg": "#f5f5f7"
+  },
+  {
+    "id": 2,
+    "name": "Samsung",
+    "slug": "samsung",
+    "logo": null,
+    "color": "#1428a0",
+    "bg": "#e8eaf6"
+  },
+  {
+    "id": 3,
+    "name": "Xiaomi",
+    "slug": "xiaomi",
+    "logo": null,
+    "color": "#ff6900",
+    "bg": "#fff3e0"
+  },
+  {
+    "id": 4,
+    "name": "OPPO",
+    "slug": "oppo",
+    "logo": null,
+    "color": "#1a1a2e",
+    "bg": "#e8f5e9"
+  },
+  {
+    "id": 5,
+    "name": "Vivo",
+    "slug": "vivo",
+    "logo": null,
+    "color": "#415fff",
+    "bg": "#e3f2fd"
+  },
+  {
+    "id": 6,
+    "name": "Realme",
+    "slug": "realme",
+    "logo": null,
+    "color": "#b78103",
+    "bg": "#fffde7"
+  },
+  {
+    "id": 7,
+    "name": "OnePlus",
+    "slug": "oneplus",
+    "logo": null,
+    "color": "#374151",
+    "bg": "#f3f4f6"
+  },
+  {
+    "id": 8,
+    "name": "Motorola",
+    "slug": "motorola",
+    "logo": null,
+    "color": "#374151",
+    "bg": "#f3f4f6"
+  },
+  {
+    "id": 9,
+    "name": "Honor",
+    "slug": "honor",
+    "logo": null,
+    "color": "#374151",
+    "bg": "#f3f4f6"
+  },
+  {
+    "id": 10,
+    "name": "Tecno",
+    "slug": "tecno",
+    "logo": null,
+    "color": "#374151",
+    "bg": "#f3f4f6"
+  },
+  {
+    "id": 11,
+    "name": "Infinix",
+    "slug": "infinix",
+    "logo": null,
+    "color": "#374151",
+    "bg": "#f3f4f6"
+  },
+  {
+    "id": 12,
+    "name": "Google",
+    "slug": "google",
+    "logo": null,
+    "color": "#4285f4",
+    "bg": "#e8f0fe"
+  },
+  {
+    "id": 13,
+    "name": "Nokia",
+    "slug": "nokia",
+    "logo": null,
+    "color": "#374151",
+    "bg": "#f3f4f6"
+  },
+  {
+    "id": 14,
+    "name": "Asus",
+    "slug": "asus",
+    "logo": null,
+    "color": "#374151",
+    "bg": "#f3f4f6"
+  },
+  {
+    "id": 15,
+    "name": "Nothing",
+    "slug": "nothing",
+    "logo": null,
+    "color": "#374151",
+    "bg": "#f3f4f6"
+  }
 ]
 
 export const products = [
   {
-    id: 1, name: 'iPhone 15 Pro Max', slug: 'iphone-15-pro-max-001',
-    brand_name: 'Apple', brand_id: 1,
-    price: 34990000, sale_price: 32990000, current_price: 32990000,
-    discount_percent: 6, stock: 50, in_stock: true,
-    primary_image: 'https://images.unsplash.com/photo-1695048133142-1a20484d2569?w=400&q=80',
-    images: [
-      { id:1, image:'https://images.unsplash.com/photo-1695048133142-1a20484d2569?w=600&q=80', alt_text:'Mặt trước', is_primary:true },
-      { id:2, image:'https://images.unsplash.com/photo-1695048133142-1a20484d2569?w=600&q=80', alt_text:'Góc nghiêng', is_primary:false },
-      { id:3, image:'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600&q=80', alt_text:'Camera', is_primary:false },
+    "id": 1,
+    "name": "iPhone 15 Pro Max",
+    "slug": "iphone-15-pro-max-e293b8f8",
+    "brand_name": "Apple",
+    "category_name": "Cao cấp",
+    "price": 34990000,
+    "sale_price": 31990000,
+    "current_price": 31990000,
+    "discount_percent": 8,
+    "stock": 44,
+    "in_stock": true,
+    "primary_image": "https://images.unsplash.com/photo-1695048133142-1a20484d2569?w=600&q=80",
+    "images": [
+      {
+        "id": 1,
+        "image": "https://images.unsplash.com/photo-1695048133142-1a20484d2569?w=600&q=80",
+        "alt_text": "iPhone 15 Pro Max",
+        "is_primary": true
+      }
     ],
-    specs: { ram: '8GB', storage: ['256GB','512GB','1TB'], colors: ['Titan Đen','Titan Trắng','Titan Xanh','Titan Tự Nhiên'], chip: 'Apple A17 Pro', display: '6.7 inch Super Retina XDR OLED, ProMotion 120Hz', battery: '4422mAh, sạc nhanh 27W', camera: '48MP (chính) + 12MP (góc rộng) + 12MP (zoom 5x)', os: 'iOS 17', weight: '221g', water_resistance: 'IP68' },
-    description: 'iPhone 15 Pro Max là đỉnh cao của dòng iPhone 2023. Được trang bị chip A17 Pro 3nm mạnh mẽ nhất trên thị trường, khung titanium siêu bền nhẹ, hệ thống camera Pro với zoom quang 5x và cổng USB-C 3.0 tốc độ cao. Màn hình ProMotion 120Hz luôn mượt mà. Lý tưởng cho nhiếp ảnh gia và người dùng chuyên nghiệp.',
-    is_new: false, is_hot: true, is_featured: true,
+    "specs": {
+      "ram": "8GB",
+      "storage": [
+        "256GB",
+        "512GB",
+        "1TB"
+      ],
+      "colors": [
+        "Titan Tự Nhiên",
+        "Titan Đen",
+        "Titan Trắng",
+        "Titan Xanh"
+      ],
+      "chip": "Apple A17 Pro (3nm)",
+      "display": "6.7 inch Super Retina XDR OLED, 120Hz ProMotion",
+      "camera": "Chính 48MP + Góc siêu rộng 12MP + Telephoto 5x 12MP",
+      "battery": "4422 mAh, Sạc nhanh 20W, MagSafe 15W",
+      "os": "iOS 17",
+      "water_resistance": "IP68 (6m trong 30 phút)"
+    },
+    "description": "iPhone 15 Pro Max với thiết kế khung viền Titanium chuẩn hàng không vũ trụ siêu nhẹ và bền bỉ. Trang bị chip Apple A17 Pro mạnh mẽ vượt trội mang lại hiệu năng đỉnh cao cho mọi tác vụ và chơi game đồ họa ray tracing đỉnh cao.",
+    "view_count": 95868,
+    "avg_rating": 5.0,
+    "review_count": 2,
+    "is_featured": true,
+    "is_new": true,
+    "is_hot": true
   },
   {
-    id: 2, name: 'iPhone 15 Pro', slug: 'iphone-15-pro-002',
-    brand_name: 'Apple', brand_id: 1,
-    price: 28990000, sale_price: 27490000, current_price: 27490000,
-    discount_percent: 5, stock: 65, in_stock: true,
-    primary_image: 'https://images.unsplash.com/photo-1695048133142-1a20484d2569?w=400&q=80',
-    images: [
-      { id:1, image:'https://images.unsplash.com/photo-1695048133142-1a20484d2569?w=600&q=80', alt_text:'Mặt trước', is_primary:true },
-      { id:2, image:'https://images.unsplash.com/photo-1695048133142-1a20484d2569?w=600&q=80', alt_text:'Mặt sau', is_primary:false },
+    "id": 3,
+    "name": "Samsung Galaxy S24 Ultra",
+    "slug": "samsung-galaxy-s24-ultra-844634e1",
+    "brand_name": "Samsung",
+    "category_name": "Cao cấp",
+    "price": 31990000,
+    "sale_price": 27990000,
+    "current_price": 27990000,
+    "discount_percent": 12,
+    "stock": 32,
+    "in_stock": true,
+    "primary_image": "https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?w=600&q=80",
+    "images": [
+      {
+        "id": 1,
+        "image": "https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?w=600&q=80",
+        "alt_text": "Samsung Galaxy S24 Ultra",
+        "is_primary": true
+      }
     ],
-    specs: { ram: '8GB', storage: ['128GB','256GB','512GB','1TB'], colors: ['Titan Đen','Titan Trắng','Titan Xanh','Titan Tự Nhiên'], chip: 'Apple A17 Pro', display: '6.1 inch Super Retina XDR OLED, ProMotion 120Hz', battery: '3274mAh, sạc nhanh 27W', camera: '48MP (chính) + 12MP (góc rộng) + 12MP (zoom 3x)', os: 'iOS 17', weight: '187g', water_resistance: 'IP68' },
-    description: 'iPhone 15 Pro với chip A17 Pro, khung titanium, camera 48MP zoom quang 3x. Nhỏ gọn hơn Pro Max nhưng vẫn mang đầy đủ tính năng Pro. Dynamic Island thay thế tai thỏ truyền thống, cung cấp trải nghiệm thông báo thông minh.',
-    is_new: false, is_hot: true, is_featured: true,
+    "specs": {
+      "ram": "12GB",
+      "storage": [
+        "256GB",
+        "512GB",
+        "1TB"
+      ],
+      "colors": [
+        "Titan Đen",
+        "Titan Xám",
+        "Titan Tím",
+        "Titan Vàng"
+      ],
+      "chip": "Snapdragon 8 Gen 3 for Galaxy (4nm)",
+      "display": "6.8 inch Dynamic AMOLED 2X, QHD+, 120Hz",
+      "camera": "200MP + 50MP (5x) + 10MP (3x) + 12MP (Ultrawide)",
+      "battery": "5000 mAh, Sạc nhanh 45W",
+      "os": "Android 14, One UI 6.1, Galaxy AI"
+    },
+    "description": "Samsung Galaxy S24 Ultra định nghĩa lại trải nghiệm di động với quyền năng Galaxy AI vượt trội, camera 200MP zoom đỉnh cao và bút S-Pen tích hợp tiện ích.",
+    "view_count": 96949,
+    "avg_rating": 5.0,
+    "review_count": 2,
+    "is_featured": true,
+    "is_new": true,
+    "is_hot": true
   },
   {
-    id: 3, name: 'iPhone 15', slug: 'iphone-15-003',
-    brand_name: 'Apple', brand_id: 1,
-    price: 22990000, sale_price: null, current_price: 22990000,
-    discount_percent: 0, stock: 80, in_stock: true,
-    primary_image: 'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&q=80',
-    images: [
-      { id:1, image:'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600&q=80', alt_text:'Mặt trước', is_primary:true },
-      { id:2, image:'https://images.unsplash.com/photo-1664478546384-d57ffe74a78c?w=600&q=80', alt_text:'Mặt sau', is_primary:false },
+    "id": 5,
+    "name": "Xiaomi 14",
+    "slug": "xiaomi-14-f34d40ea",
+    "brand_name": "Xiaomi",
+    "category_name": "Cao cấp",
+    "price": 19990000,
+    "sale_price": 16990000,
+    "current_price": 16990000,
+    "discount_percent": 15,
+    "stock": 50,
+    "in_stock": true,
+    "primary_image": "https://images.unsplash.com/photo-1574944985070-8f3ebc6b79d2?w=600&q=80",
+    "images": [
+      {
+        "id": 1,
+        "image": "https://images.unsplash.com/photo-1574944985070-8f3ebc6b79d2?w=600&q=80",
+        "alt_text": "Xiaomi 14",
+        "is_primary": true
+      }
     ],
-    specs: { ram: '6GB', storage: ['128GB','256GB','512GB'], colors: ['Đen','Vàng','Hồng','Xanh Dương','Xanh Lá'], chip: 'Apple A16 Bionic', display: '6.1 inch Super Retina XDR OLED, 60Hz', battery: '3877mAh, sạc nhanh 20W', camera: '48MP (chính) + 12MP (góc rộng)', os: 'iOS 17', weight: '171g', water_resistance: 'IP68' },
-    description: 'iPhone 15 tiêu chuẩn mang Dynamic Island từ dòng Pro xuống, chip A16 Bionic mạnh mẽ, camera chính 48MP lần đầu xuất hiện trên dòng tiêu chuẩn, chuyển sang cổng USB-C tiện lợi.',
-    is_new: true, is_hot: false, is_featured: true,
+    "specs": {
+      "ram": "12GB",
+      "storage": [
+        "256GB",
+        "512GB"
+      ],
+      "colors": [
+        "Đen",
+        "Trắng",
+        "Xanh Ngọc"
+      ],
+      "chip": "Snapdragon 8 Gen 3 (4nm)",
+      "display": "6.36 inch OLED, 1.5K, 120Hz",
+      "camera": "Ống kính Leica Summilux 50MP + 50MP + 50MP",
+      "battery": "4610 mAh, Sạc HyperCharge 90W",
+      "os": "Xiaomi HyperOS (Android 14)"
+    },
+    "description": "Xiaomi 14 trang bị hệ thống camera chuyên nghiệp Leica, kích thước nhỏ gọn vừa tay và hiệu năng Snapdragon 8 Gen 3 mạnh mẽ.",
+    "view_count": 96911,
+    "avg_rating": 5.0,
+    "review_count": 2,
+    "is_featured": true,
+    "is_new": true,
+    "is_hot": true
   },
   {
-    id: 4, name: 'iPhone 14', slug: 'iphone-14-004',
-    brand_name: 'Apple', brand_id: 1,
-    price: 19990000, sale_price: 17990000, current_price: 17990000,
-    discount_percent: 10, stock: 95, in_stock: true,
-    primary_image: 'https://images.unsplash.com/photo-1664478546384-d57ffe74a78c?w=400&q=80',
-    images: [
-      { id:1, image:'https://images.unsplash.com/photo-1664478546384-d57ffe74a78c?w=600&q=80', alt_text:'Mặt trước', is_primary:true },
+    "id": 7,
+    "name": "OPPO Reno 12",
+    "slug": "oppo-reno-12-9b650919",
+    "brand_name": "OPPO",
+    "category_name": "Tầm trung",
+    "price": 9990000,
+    "sale_price": 8990000,
+    "current_price": 8990000,
+    "discount_percent": 10,
+    "stock": 80,
+    "in_stock": true,
+    "primary_image": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600&q=80",
+    "images": [
+      {
+        "id": 1,
+        "image": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600&q=80",
+        "alt_text": "OPPO Reno 12",
+        "is_primary": true
+      }
     ],
-    specs: { ram: '6GB', storage: ['128GB','256GB','512GB'], colors: ['Đen','Xanh Dương','Tím','Vàng','Đỏ'], chip: 'Apple A15 Bionic', display: '6.1 inch Super Retina XDR OLED, 60Hz', battery: '3279mAh, sạc nhanh 20W', camera: '12MP (chính, OIS mới) + 12MP (góc rộng)', os: 'iOS 17', weight: '172g', water_resistance: 'IP68' },
-    description: 'iPhone 14 vẫn là lựa chọn đáng mua với chip A15 Bionic, hệ thống camera kép ổn định, màn hình Super Retina XDR sắc nét. Tính năng Crash Detection và Emergency SOS qua vệ tinh mang đến sự an tâm.',
-    is_new: false, is_hot: false, is_featured: false,
+    "specs": {
+      "ram": "12GB",
+      "storage": [
+        "256GB",
+        "512GB"
+      ],
+      "colors": [
+        "Bạc Titan",
+        "Nâu",
+        "Hồng Ngọc"
+      ],
+      "chip": "MediaTek Dimensity 7300-Energy",
+      "display": "6.7 inch AMOLED cong 3D, 120Hz",
+      "camera": "50MP Sony LYT-600 + 8MP + 2MP",
+      "battery": "5000 mAh, Sạc SuperVOOC 80W"
+    },
+    "description": "OPPO Reno 12 phong cách thiết kế thời thượng, tính năng AI chụp ảnh chân dung xóa phông tự nhiên và sạc siêu tốc SuperVOOC 80W.",
+    "view_count": 114187,
+    "avg_rating": 5.0,
+    "review_count": 2,
+    "is_featured": true,
+    "is_new": true,
+    "is_hot": true
   },
   {
-    id: 5, name: 'Samsung Galaxy S24 Ultra', slug: 'samsung-galaxy-s24-ultra-005',
-    brand_name: 'Samsung', brand_id: 2,
-    price: 33990000, sale_price: 30990000, current_price: 30990000,
-    discount_percent: 9, stock: 40, in_stock: true,
-    primary_image: 'https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?w=400&q=80',
-    images: [
-      { id:1, image:'https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?w=600&q=80', alt_text:'Mặt trước', is_primary:true },
-      { id:2, image:'https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?w=600&q=80', alt_text:'Mặt sau', is_primary:false },
+    "id": 34,
+    "name": "Vivo X100 Pro",
+    "slug": "vivo-x100-pro",
+    "brand_name": "Vivo",
+    "category_name": "Cao cấp",
+    "price": 22990000,
+    "sale_price": 20990000,
+    "current_price": 20990000,
+    "discount_percent": 8,
+    "stock": 26,
+    "in_stock": true,
+    "primary_image": "https://images.unsplash.com/photo-1580910051074-3eb694886505?w=600&q=80",
+    "images": [
+      {
+        "id": 1,
+        "image": "https://images.unsplash.com/photo-1580910051074-3eb694886505?w=600&q=80",
+        "alt_text": "Vivo X100 Pro",
+        "is_primary": true
+      }
     ],
-    specs: { ram: '12GB', storage: ['256GB','512GB','1TB'], colors: ['Titan Đen','Titan Xám','Titan Tím','Titan Vàng'], chip: 'Snapdragon 8 Gen 3 for Galaxy', display: '6.8 inch Dynamic AMOLED 2X, 120Hz, 2600 nit', battery: '5000mAh, sạc nhanh 45W', camera: '200MP (chính) + 12MP (góc rộng) + 10MP (3x) + 50MP (5x)', os: 'Android 14, One UI 6.1', weight: '232g', water_resistance: 'IP68', extras: 'S Pen, Galaxy AI' },
-    description: 'Galaxy S24 Ultra — đỉnh cao Android 2024. Chip Snapdragon 8 Gen 3 dành riêng cho Galaxy, camera 200MP zoom quang 10x, S Pen tích hợp cho năng suất tối đa. Màn hình Dynamic AMOLED 2X 120Hz siêu sáng 2600 nit. Galaxy AI thông minh.',
-    is_new: true, is_hot: true, is_featured: true,
+    "specs": {
+      "ram": "16GB",
+      "storage": [
+        "128GB",
+        "256GB"
+      ],
+      "colors": [
+        "Hồng",
+        "Vàng",
+        "Xanh Lá"
+      ],
+      "chip": "Exynos 2400",
+      "display": "6.7 inch AMOLED, 120Hz",
+      "camera": "108MP + 50MP + 2MP",
+      "battery": "5500 mAh, Sạc nhanh 45W",
+      "os": "Android 14"
+    },
+    "description": "Vivo X100 Pro chính hãng Vivo — thiết kế sang trọng, hiệu năng mạnh mẽ với chip Exynos 2400, màn hình 6.7 inch AMOLED, 120Hz và camera 108MP + 50MP + 2MP. Bảo hành 12 tháng, trả góp 0%.",
+    "view_count": 117711,
+    "avg_rating": 5.0,
+    "review_count": 2,
+    "is_featured": true,
+    "is_new": true,
+    "is_hot": true
   },
   {
-    id: 6, name: 'Samsung Galaxy S24+', slug: 'samsung-galaxy-s24-plus-006',
-    brand_name: 'Samsung', brand_id: 2,
-    price: 26990000, sale_price: 24990000, current_price: 24990000,
-    discount_percent: 7, stock: 55, in_stock: true,
-    primary_image: 'https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?w=400&q=80',
-    images: [
-      { id:1, image:'https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?w=600&q=80', alt_text:'Mặt trước', is_primary:true },
+    "id": 38,
+    "name": "Realme 12 Pro",
+    "slug": "realme-12-pro",
+    "brand_name": "Realme",
+    "category_name": "Tầm trung",
+    "price": 9490000,
+    "sale_price": 8490000,
+    "current_price": 8490000,
+    "discount_percent": 10,
+    "stock": 70,
+    "in_stock": true,
+    "primary_image": "https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=600&q=80",
+    "images": [
+      {
+        "id": 1,
+        "image": "https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=600&q=80",
+        "alt_text": "Realme 12 Pro",
+        "is_primary": true
+      }
     ],
-    specs: { ram: '12GB', storage: ['256GB','512GB'], colors: ['Cobalt Violet','Onyx Black','Marble Gray','Sandstone Orange'], chip: 'Snapdragon 8 Gen 3 for Galaxy', display: '6.7 inch Dynamic AMOLED 2X, 120Hz', battery: '4900mAh, sạc nhanh 45W', camera: '50MP (chính) + 12MP (góc rộng) + 10MP (3x)', os: 'Android 14, One UI 6.1', weight: '196g', water_resistance: 'IP68' },
-    description: 'Galaxy S24+ cân bằng hoàn hảo giữa kích thước lớn và hiệu năng mạnh. Chip Snapdragon 8 Gen 3, pin 4900mAh bền, màn hình 6.7 inch AMOLED sắc nét.',
-    is_new: true, is_hot: false, is_featured: true,
+    "specs": {
+      "ram": "16GB",
+      "storage": [
+        "128GB"
+      ],
+      "colors": [
+        "Titan Đen",
+        "Titan Xám",
+        "Titan Tím"
+      ],
+      "chip": "Exynos 2400",
+      "display": "6.7 inch AMOLED, 120Hz",
+      "camera": "50MP + 50MP + 2MP",
+      "battery": "5500 mAh, Sạc nhanh 80W",
+      "os": "Android 14"
+    },
+    "description": "Realme 12 Pro chính hãng Realme — thiết kế sang trọng, hiệu năng mạnh mẽ với chip Exynos 2400, màn hình 6.7 inch AMOLED, 120Hz và camera 50MP + 50MP + 2MP. Bảo hành 12 tháng, trả góp 0%.",
+    "view_count": 152515,
+    "avg_rating": 5.0,
+    "review_count": 2,
+    "is_featured": true,
+    "is_new": true,
+    "is_hot": true
   },
   {
-    id: 7, name: 'Samsung Galaxy A55 5G', slug: 'samsung-galaxy-a55-5g-007',
-    brand_name: 'Samsung', brand_id: 2,
-    price: 11990000, sale_price: 10490000, current_price: 10490000,
-    discount_percent: 13, stock: 120, in_stock: true,
-    primary_image: 'https://images.unsplash.com/photo-1585060544812-6b45742d762f?w=400&q=80',
-    images: [
-      { id:1, image:'https://images.unsplash.com/photo-1585060544812-6b45742d762f?w=600&q=80', alt_text:'Mặt trước', is_primary:true },
+    "id": 61,
+    "name": "Google Pixel 8 Pro",
+    "slug": "google-pixel-8-pro",
+    "brand_name": "Google",
+    "category_name": "Cao cấp",
+    "price": 24990000,
+    "sale_price": 22990000,
+    "current_price": 22990000,
+    "discount_percent": 8,
+    "stock": 25,
+    "in_stock": true,
+    "primary_image": "https://images.unsplash.com/photo-1695048133142-1a20484d2569?w=600&q=80",
+    "images": [
+      {
+        "id": 1,
+        "image": "https://images.unsplash.com/photo-1695048133142-1a20484d2569?w=600&q=80",
+        "alt_text": "Google Pixel 8 Pro",
+        "is_primary": true
+      }
     ],
-    specs: { ram: '8GB', storage: ['128GB','256GB'], colors: ['Awesome Iceblue','Awesome Lilac','Awesome Navy','Awesome Lemon'], chip: 'Exynos 1480', display: '6.6 inch Super AMOLED, 120Hz', battery: '5000mAh, sạc nhanh 25W', camera: '50MP OIS (chính) + 12MP (góc rộng) + 5MP (macro)', os: 'Android 14, One UI 6.1', weight: '213g', water_resistance: 'IP67' },
-    description: 'Galaxy A55 5G nâng tầm phân khúc tầm trung với thiết kế kim loại sang trọng, IP67 chống nước, màn hình Super AMOLED 120Hz và camera 50MP OIS.',
-    is_new: false, is_hot: true, is_featured: false,
+    "specs": {
+      "ram": "8GB",
+      "storage": [
+        "256GB",
+        "512GB"
+      ],
+      "colors": [
+        "Xanh Băng",
+        "Tím",
+        "Đen"
+      ],
+      "chip": "Exynos 2400",
+      "display": "6.5 inch AMOLED, 120Hz",
+      "camera": "64MP + 12MP + 2MP",
+      "battery": "5000 mAh, Sạc nhanh 33W",
+      "os": "Android 14"
+    },
+    "description": "Google Pixel 8 Pro chính hãng Google — thiết kế sang trọng, hiệu năng mạnh mẽ với chip Exynos 2400, màn hình 6.5 inch AMOLED, 120Hz và camera 64MP + 12MP + 2MP. Bảo hành 12 tháng, trả góp 0%.",
+    "view_count": 0,
+    "avg_rating": 5.0,
+    "review_count": 2,
+    "is_featured": true,
+    "is_new": true,
+    "is_hot": true
   },
   {
-    id: 8, name: 'Samsung Galaxy A35 5G', slug: 'samsung-galaxy-a35-5g-008',
-    brand_name: 'Samsung', brand_id: 2,
-    price: 8990000, sale_price: 7990000, current_price: 7990000,
-    discount_percent: 11, stock: 150, in_stock: true,
-    primary_image: 'https://images.unsplash.com/photo-1512499617640-c74ae3a79d37?w=400&q=80',
-    images: [
-      { id:1, image:'https://images.unsplash.com/photo-1512499617640-c74ae3a79d37?w=600&q=80', alt_text:'Mặt trước', is_primary:true },
+    "id": 65,
+    "name": "Honor Magic 6 Pro",
+    "slug": "honor-magic-6-pro",
+    "brand_name": "Honor",
+    "category_name": "Cao cấp",
+    "price": 22990000,
+    "sale_price": 20990000,
+    "current_price": 20990000,
+    "discount_percent": 8,
+    "stock": 22,
+    "in_stock": true,
+    "primary_image": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600&q=80",
+    "images": [
+      {
+        "id": 1,
+        "image": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600&q=80",
+        "alt_text": "Honor Magic 6 Pro",
+        "is_primary": true
+      }
     ],
-    specs: { ram: '6GB', storage: ['128GB','256GB'], colors: ['Awesome Iceblue','Awesome Lilac','Awesome Navy'], chip: 'Exynos 1380', display: '6.6 inch Super AMOLED, 120Hz', battery: '5000mAh, sạc nhanh 25W', camera: '50MP OIS (chính) + 8MP (góc rộng) + 5MP (macro)', os: 'Android 14, One UI 6.1', weight: '210g', water_resistance: 'IP67' },
-    description: 'Galaxy A35 5G là lựa chọn thực tế cho phân khúc tầm trung với chip Exynos 1380, màn hình Super AMOLED 120Hz sắc nét, camera 50MP OIS và pin 5000mAh.',
-    is_new: false, is_hot: false, is_featured: false,
+    "specs": {
+      "ram": "8GB",
+      "storage": [
+        "128GB"
+      ],
+      "colors": [
+        "Hồng",
+        "Vàng",
+        "Xanh Lá"
+      ],
+      "chip": "Exynos 2400",
+      "display": "6.8 inch AMOLED, 120Hz",
+      "camera": "108MP + 8MP + 2MP",
+      "battery": "4500 mAh, Sạc nhanh 33W",
+      "os": "Android 14"
+    },
+    "description": "Honor Magic 6 Pro chính hãng Honor — thiết kế sang trọng, hiệu năng mạnh mẽ với chip Exynos 2400, màn hình 6.8 inch AMOLED, 120Hz và camera 108MP + 8MP + 2MP. Bảo hành 12 tháng, trả góp 0%.",
+    "view_count": 0,
+    "avg_rating": 5.0,
+    "review_count": 2,
+    "is_featured": true,
+    "is_new": true,
+    "is_hot": true
   },
   {
-    id: 9, name: 'Xiaomi 14 Ultra', slug: 'xiaomi-14-ultra-009',
-    brand_name: 'Xiaomi', brand_id: 3,
-    price: 29990000, sale_price: 27990000, current_price: 27990000,
-    discount_percent: 7, stock: 35, in_stock: true,
-    primary_image: 'https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=400&q=80',
-    images: [
-      { id:1, image:'https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=600&q=80', alt_text:'Mặt trước', is_primary:true },
-      { id:2, image:'https://images.unsplash.com/photo-1574944985070-8f3ebc6b79d2?w=600&q=80', alt_text:'Camera Leica', is_primary:false },
+    "id": 69,
+    "name": "Motorola Edge 50 Pro",
+    "slug": "motorola-edge-50-pro",
+    "brand_name": "Motorola",
+    "category_name": "Tầm trung",
+    "price": 12990000,
+    "sale_price": 11490000,
+    "current_price": 11490000,
+    "discount_percent": 11,
+    "stock": 45,
+    "in_stock": true,
+    "primary_image": "https://images.unsplash.com/photo-1512499617640-c74ae3a79d37?w=600&q=80",
+    "images": [
+      {
+        "id": 1,
+        "image": "https://images.unsplash.com/photo-1512499617640-c74ae3a79d37?w=600&q=80",
+        "alt_text": "Motorola Edge 50 Pro",
+        "is_primary": true
+      }
     ],
-    specs: { ram: '16GB', storage: ['512GB'], colors: ['Đen Titan','Trắng'], chip: 'Snapdragon 8 Gen 3', display: '6.73 inch LTPO AMOLED, 1-120Hz', battery: '5000mAh, sạc nhanh 90W, không dây 80W', camera: '50MP Leica 1-inch (chính) + 50MP (góc rộng) + 50MP (3.2x) + 50MP (5x)', os: 'Android 14, HyperOS', weight: '219.8g', water_resistance: 'IP68' },
-    description: 'Xiaomi 14 Ultra là siêu phẩm camera phone hợp tác cùng Leica. Ống kính Summilux 1 inch f/1.63, zoom quang học 5x, quay video 4K Dolby Vision. Chip Snapdragon 8 Gen 3, sạc siêu nhanh 90W.',
-    is_new: true, is_hot: true, is_featured: true,
+    "specs": {
+      "ram": "16GB",
+      "storage": [
+        "256GB",
+        "512GB",
+        "1TB"
+      ],
+      "colors": [
+        "Hồng",
+        "Vàng",
+        "Xanh Lá"
+      ],
+      "chip": "Apple A17 Pro",
+      "display": "6.5 inch AMOLED, 120Hz",
+      "camera": "64MP + 50MP + 2MP",
+      "battery": "5000 mAh, Sạc nhanh 67W",
+      "os": "iOS 17"
+    },
+    "description": "Motorola Edge 50 Pro chính hãng Motorola — thiết kế sang trọng, hiệu năng mạnh mẽ với chip Apple A17 Pro, màn hình 6.5 inch AMOLED, 120Hz và camera 64MP + 50MP + 2MP. Bảo hành 12 tháng, trả góp 0%.",
+    "view_count": 0,
+    "avg_rating": 5.0,
+    "review_count": 2,
+    "is_featured": false,
+    "is_new": false,
+    "is_hot": true
   },
   {
-    id: 10, name: 'Xiaomi 14', slug: 'xiaomi-14-010',
-    brand_name: 'Xiaomi', brand_id: 3,
-    price: 22990000, sale_price: 20990000, current_price: 20990000,
-    discount_percent: 9, stock: 60, in_stock: true,
-    primary_image: 'https://images.unsplash.com/photo-1574944985070-8f3ebc6b79d2?w=400&q=80',
-    images: [
-      { id:1, image:'https://images.unsplash.com/photo-1574944985070-8f3ebc6b79d2?w=600&q=80', alt_text:'Mặt trước', is_primary:true },
+    "id": 73,
+    "name": "OnePlus 12",
+    "slug": "oneplus-12",
+    "brand_name": "OnePlus",
+    "category_name": "Cao cấp",
+    "price": 20990000,
+    "sale_price": 18990000,
+    "current_price": 18990000,
+    "discount_percent": 9,
+    "stock": 30,
+    "in_stock": true,
+    "primary_image": "https://images.unsplash.com/photo-1580910051074-3eb694886505?w=600&q=80",
+    "images": [
+      {
+        "id": 1,
+        "image": "https://images.unsplash.com/photo-1580910051074-3eb694886505?w=600&q=80",
+        "alt_text": "OnePlus 12",
+        "is_primary": true
+      }
     ],
-    specs: { ram: '12GB', storage: ['256GB','512GB'], colors: ['Đen','Trắng','Xanh Dương','Xanh Lá'], chip: 'Snapdragon 8 Gen 3', display: '6.36 inch AMOLED, 1-120Hz', battery: '4610mAh, sạc nhanh 90W, không dây 50W', camera: '50MP Leica (chính) + 50MP (góc rộng) + 50MP (3.2x)', os: 'Android 14, HyperOS', weight: '193.3g', water_resistance: 'IP68' },
-    description: 'Xiaomi 14 compact nhưng đầy sức mạnh: chip Snapdragon 8 Gen 3, hệ thống camera Leica 3 ống kính 50MP, màn hình AMOLED 120Hz siêu sáng, sạc nhanh 90W.',
-    is_new: false, is_hot: true, is_featured: true,
+    "specs": {
+      "ram": "12GB",
+      "storage": [
+        "256GB",
+        "512GB"
+      ],
+      "colors": [
+        "Đen",
+        "Trắng",
+        "Xanh"
+      ],
+      "chip": "Apple A17 Pro",
+      "display": "6.5 inch AMOLED, 120Hz",
+      "camera": "200MP + 50MP + 2MP",
+      "battery": "5000 mAh, Sạc nhanh 67W",
+      "os": "Android 14"
+    },
+    "description": "OnePlus 12 chính hãng OnePlus — thiết kế sang trọng, hiệu năng mạnh mẽ với chip Apple A17 Pro, màn hình 6.5 inch AMOLED, 120Hz và camera 200MP + 50MP + 2MP. Bảo hành 12 tháng, trả góp 0%.",
+    "view_count": 0,
+    "avg_rating": 5.0,
+    "review_count": 2,
+    "is_featured": true,
+    "is_new": false,
+    "is_hot": true
   },
   {
-    id: 11, name: 'Redmi Note 13 Pro+', slug: 'xiaomi-redmi-note-13-pro-plus-011',
-    brand_name: 'Xiaomi', brand_id: 3,
-    price: 9490000, sale_price: 8490000, current_price: 8490000,
-    discount_percent: 11, stock: 110, in_stock: true,
-    primary_image: 'https://images.unsplash.com/photo-1580910051074-3eb694886505?w=400&q=80',
-    images: [
-      { id:1, image:'https://images.unsplash.com/photo-1580910051074-3eb694886505?w=600&q=80', alt_text:'Mặt trước', is_primary:true },
+    "id": 77,
+    "name": "Nothing Phone (2)",
+    "slug": "nothing-phone-2",
+    "brand_name": "Nothing",
+    "category_name": "Cao cấp",
+    "price": 15990000,
+    "sale_price": 13990000,
+    "current_price": 13990000,
+    "discount_percent": 12,
+    "stock": 35,
+    "in_stock": true,
+    "primary_image": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600&q=80",
+    "images": [
+      {
+        "id": 1,
+        "image": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600&q=80",
+        "alt_text": "Nothing Phone (2)",
+        "is_primary": true
+      }
     ],
-    specs: { ram: '12GB', storage: ['256GB','512GB'], colors: ['Đen','Trắng Sữa','Tím Bình Minh','Xanh Ngọc'], chip: 'MediaTek Dimensity 7200 Ultra', display: '6.67 inch AMOLED, 120Hz, cong 1.5mm', battery: '5000mAh, sạc nhanh 120W (đầy 19 phút)', camera: '200MP OIS (chính) + 8MP (góc rộng) + 2MP (macro)', os: 'Android 13, MIUI 14', weight: '204.5g', water_resistance: 'IP68' },
-    description: 'Redmi Note 13 Pro+ thiết lập chuẩn mới tầm trung với camera 200MP đầu tiên trong phân khúc, màn hình AMOLED 120Hz cong, sạc nhanh 120W đầy pin trong 19 phút.',
-    is_new: false, is_hot: true, is_featured: false,
+    "specs": {
+      "ram": "6GB",
+      "storage": [
+        "128GB"
+      ],
+      "colors": [
+        "Titan Đen",
+        "Titan Xám",
+        "Titan Tím"
+      ],
+      "chip": "Apple A16 Bionic",
+      "display": "6.8 inch AMOLED, 120Hz",
+      "camera": "50MP + 8MP + 2MP",
+      "battery": "5500 mAh, Sạc nhanh 45W",
+      "os": "Android 14"
+    },
+    "description": "Nothing Phone (2) chính hãng Nothing — thiết kế sang trọng, hiệu năng mạnh mẽ với chip Apple A16 Bionic, màn hình 6.8 inch AMOLED, 120Hz và camera 50MP + 8MP + 2MP. Bảo hành 12 tháng, trả góp 0%.",
+    "view_count": 0,
+    "avg_rating": 5.0,
+    "review_count": 2,
+    "is_featured": true,
+    "is_new": false,
+    "is_hot": true
   },
   {
-    id: 12, name: 'Redmi 13C', slug: 'xiaomi-redmi-13c-012',
-    brand_name: 'Xiaomi', brand_id: 3,
-    price: 3490000, sale_price: null, current_price: 3490000,
-    discount_percent: 0, stock: 300, in_stock: true,
-    primary_image: 'https://images.unsplash.com/photo-1580910051074-3eb694886505?w=400&q=80',
-    images: [
-      { id:1, image:'https://images.unsplash.com/photo-1580910051074-3eb694886505?w=600&q=80', alt_text:'Mặt trước', is_primary:true },
+    "id": 81,
+    "name": "Asus ROG Phone 8",
+    "slug": "asus-rog-phone-8",
+    "brand_name": "Asus",
+    "category_name": "Cao cấp",
+    "price": 27990000,
+    "sale_price": 25990000,
+    "current_price": 25990000,
+    "discount_percent": 7,
+    "stock": 18,
+    "in_stock": true,
+    "primary_image": "https://images.unsplash.com/photo-1574944985070-8f3ebc6b79d2?w=600&q=80",
+    "images": [
+      {
+        "id": 1,
+        "image": "https://images.unsplash.com/photo-1574944985070-8f3ebc6b79d2?w=600&q=80",
+        "alt_text": "Asus ROG Phone 8",
+        "is_primary": true
+      }
     ],
-    specs: { ram: '4GB', storage: ['128GB'], colors: ['Đen Than','Xanh Băng','Xanh Lá'], chip: 'MediaTek Helio G85', display: '6.74 inch IPS LCD, 90Hz', battery: '5000mAh, sạc 18W', camera: '50MP (chính) + 2MP (chiều sâu)', os: 'Android 13, MIUI 14', weight: '192g' },
-    description: 'Redmi 13C là lựa chọn kinh tế nhất cho người dùng phổ thông. Pin 5000mAh dùng cả ngày dài, camera 50MP chụp ảnh rõ nét, màn hình 6.74 inch rộng xem phim thoải mái.',
-    is_new: false, is_hot: false, is_featured: false,
+    "specs": {
+      "ram": "16GB",
+      "storage": [
+        "256GB",
+        "512GB",
+        "1TB"
+      ],
+      "colors": [
+        "Đen",
+        "Trắng",
+        "Xanh"
+      ],
+      "chip": "Exynos 2400",
+      "display": "6.5 inch AMOLED, 120Hz",
+      "camera": "108MP + 50MP + 2MP",
+      "battery": "5000 mAh, Sạc nhanh 80W",
+      "os": "iOS 17"
+    },
+    "description": "Asus ROG Phone 8 chính hãng Asus — thiết kế sang trọng, hiệu năng mạnh mẽ với chip Exynos 2400, màn hình 6.5 inch AMOLED, 120Hz và camera 108MP + 50MP + 2MP. Bảo hành 12 tháng, trả góp 0%.",
+    "view_count": 0,
+    "avg_rating": 5.0,
+    "review_count": 2,
+    "is_featured": true,
+    "is_new": false,
+    "is_hot": false
   },
   {
-    id: 13, name: 'OPPO Find X7 Ultra', slug: 'oppo-find-x7-ultra-013',
-    brand_name: 'OPPO', brand_id: 4,
-    price: 28990000, sale_price: 26990000, current_price: 26990000,
-    discount_percent: 7, stock: 30, in_stock: true,
-    primary_image: 'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&q=80',
-    images: [
-      { id:1, image:'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600&q=80', alt_text:'Mặt trước', is_primary:true },
+    "id": 84,
+    "name": "Nokia X30",
+    "slug": "nokia-x30",
+    "brand_name": "Nokia",
+    "category_name": "Tầm trung",
+    "price": 7990000,
+    "sale_price": 6990000,
+    "current_price": 6990000,
+    "discount_percent": 12,
+    "stock": 60,
+    "in_stock": true,
+    "primary_image": "https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=600&q=80",
+    "images": [
+      {
+        "id": 1,
+        "image": "https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=600&q=80",
+        "alt_text": "Nokia X30",
+        "is_primary": true
+      }
     ],
-    specs: { ram: '16GB', storage: ['256GB','512GB'], colors: ['Đen','Trắng Ceramic'], chip: 'Snapdragon 8 Gen 3', display: '6.82 inch LTPO AMOLED, 1-120Hz', battery: '5000mAh, sạc nhanh 100W, không dây 50W', camera: '50MP Hasselblad 1-inch (chính) + 50MP (góc rộng) + 50MP (3x) + 50MP (6x)', os: 'Android 14, ColorOS 14', weight: '221g', water_resistance: 'IP68' },
-    description: 'OPPO Find X7 Ultra — đỉnh cao camera Hasselblad. Hệ thống 4 camera Hasselblad, chip Snapdragon 8 Gen 3, sạc nhanh 100W đầy pin 5000mAh trong 30 phút.',
-    is_new: true, is_hot: true, is_featured: true,
+    "specs": {
+      "ram": "6GB",
+      "storage": [
+        "256GB",
+        "512GB"
+      ],
+      "colors": [
+        "Đen",
+        "Trắng",
+        "Xanh"
+      ],
+      "chip": "Exynos 2400",
+      "display": "6.1 inch AMOLED, 120Hz",
+      "camera": "108MP + 50MP + 2MP",
+      "battery": "5500 mAh, Sạc nhanh 33W",
+      "os": "Android 14"
+    },
+    "description": "Nokia X30 chính hãng Nokia — thiết kế sang trọng, hiệu năng mạnh mẽ với chip Exynos 2400, màn hình 6.1 inch AMOLED, 120Hz và camera 108MP + 50MP + 2MP. Bảo hành 12 tháng, trả góp 0%.",
+    "view_count": 0,
+    "avg_rating": 5.0,
+    "review_count": 2,
+    "is_featured": false,
+    "is_new": false,
+    "is_hot": true
   },
   {
-    id: 16, name: 'Vivo X100 Pro', slug: 'vivo-x100-pro-016',
-    brand_name: 'Vivo', brand_id: 5,
-    price: 27990000, sale_price: 25990000, current_price: 25990000,
-    discount_percent: 7, stock: 45, in_stock: true,
-    primary_image: 'https://images.unsplash.com/photo-1565849904461-04a58ad377e0?w=400&q=80',
-    images: [
-      { id:1, image:'https://images.unsplash.com/photo-1565849904461-04a58ad377e0?w=600&q=80', alt_text:'Mặt trước', is_primary:true },
+    "id": 87,
+    "name": "Tecno Camon 20 Pro",
+    "slug": "tecno-camon-20-pro",
+    "brand_name": "Tecno",
+    "category_name": "Tầm trung",
+    "price": 5990000,
+    "sale_price": 5290000,
+    "current_price": 5290000,
+    "discount_percent": 11,
+    "stock": 110,
+    "in_stock": true,
+    "primary_image": "https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=600&q=80",
+    "images": [
+      {
+        "id": 1,
+        "image": "https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=600&q=80",
+        "alt_text": "Tecno Camon 20 Pro",
+        "is_primary": true
+      }
     ],
-    specs: { ram: '16GB', storage: ['256GB','512GB'], colors: ['Đen Huyền Thoại','Trắng Ngọc Trai','Xanh Dương'], chip: 'MediaTek Dimensity 9300', display: '6.78 inch LTPO AMOLED, 1-120Hz', battery: '5400mAh, sạc nhanh 120W, không dây 50W', camera: '50MP Zeiss APO 1-inch (chính) + 50MP (góc rộng) + 50MP (4.3x)', os: 'Android 14, Funtouch OS 14', weight: '225g', water_resistance: 'IP68' },
-    description: 'Vivo X100 Pro — siêu phẩm camera Zeiss của Vivo. Ống kính Zeiss Summilux APO, sensor Sony LYT-900 1 inch, chip Dimensity 9300 mạnh nhất 2024.',
-    is_new: true, is_hot: false, is_featured: true,
+    "specs": {
+      "ram": "12GB",
+      "storage": [
+        "128GB",
+        "256GB"
+      ],
+      "colors": [
+        "Titan Đen",
+        "Titan Xám",
+        "Titan Tím"
+      ],
+      "chip": "Apple A17 Pro",
+      "display": "6.7 inch AMOLED, 120Hz",
+      "camera": "108MP + 12MP + 2MP",
+      "battery": "4500 mAh, Sạc nhanh 33W",
+      "os": "iOS 17"
+    },
+    "description": "Tecno Camon 20 Pro chính hãng Tecno — thiết kế sang trọng, hiệu năng mạnh mẽ với chip Apple A17 Pro, màn hình 6.7 inch AMOLED, 120Hz và camera 108MP + 12MP + 2MP. Bảo hành 12 tháng, trả góp 0%.",
+    "view_count": 0,
+    "avg_rating": 5.0,
+    "review_count": 2,
+    "is_featured": false,
+    "is_new": false,
+    "is_hot": true
   },
   {
-    id: 19, name: 'Google Pixel 8 Pro', slug: 'google-pixel-8-pro-019',
-    brand_name: 'Google', brand_id: 6,
-    price: 27990000, sale_price: 25490000, current_price: 25490000,
-    discount_percent: 9, stock: 55, in_stock: true,
-    primary_image: 'https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?w=400&q=80',
-    images: [
-      { id:1, image:'https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?w=600&q=80', alt_text:'Mặt trước', is_primary:true },
-      { id:2, image:'https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?w=600&q=80', alt_text:'Mặt sau', is_primary:false },
+    "id": 90,
+    "name": "Infinix Note 40 Pro",
+    "slug": "infinix-note-40-pro",
+    "brand_name": "Infinix",
+    "category_name": "Tầm trung",
+    "price": 6490000,
+    "sale_price": 5790000,
+    "current_price": 5790000,
+    "discount_percent": 10,
+    "stock": 100,
+    "in_stock": true,
+    "primary_image": "https://images.unsplash.com/photo-1574944985070-8f3ebc6b79d2?w=600&q=80",
+    "images": [
+      {
+        "id": 1,
+        "image": "https://images.unsplash.com/photo-1574944985070-8f3ebc6b79d2?w=600&q=80",
+        "alt_text": "Infinix Note 40 Pro",
+        "is_primary": true
+      }
     ],
-    specs: { ram: '12GB', storage: ['128GB','256GB','1TB'], colors: ['Obsidian','Porcelain','Bay'], chip: 'Google Tensor G3', display: '6.7 inch LTPO OLED, 1-120Hz, 2400 nit', battery: '5050mAh, sạc nhanh 30W, không dây 23W', camera: '50MP (chính, OIS) + 48MP (góc rộng, autofocus) + 48MP (zoom 5x)', os: 'Android 14 (cập nhật 7 năm)', weight: '213g', water_resistance: 'IP68', extras: 'Google AI, Magic Eraser, Best Take' },
-    description: 'Google Pixel 8 Pro — trải nghiệm Android thuần túy và AI tiên tiến nhất. Chip Google Tensor G3 tối ưu cho AI, camera 50MP với Magic Eraser, Best Take, Photo Unblur. Cập nhật Android 7 năm.',
-    is_new: false, is_hot: true, is_featured: true,
+    "specs": {
+      "ram": "12GB",
+      "storage": [
+        "128GB",
+        "256GB"
+      ],
+      "colors": [
+        "Hồng",
+        "Vàng",
+        "Xanh Lá"
+      ],
+      "chip": "Dimensity 9200+",
+      "display": "6.8 inch AMOLED, 120Hz",
+      "camera": "64MP + 8MP + 2MP",
+      "battery": "5000 mAh, Sạc nhanh 120W",
+      "os": "iOS 17"
+    },
+    "description": "Infinix Note 40 Pro chính hãng Infinix — thiết kế sang trọng, hiệu năng mạnh mẽ với chip Dimensity 9200+, màn hình 6.8 inch AMOLED, 120Hz và camera 64MP + 8MP + 2MP. Bảo hành 12 tháng, trả góp 0%.",
+    "view_count": 0,
+    "avg_rating": 5.0,
+    "review_count": 2,
+    "is_featured": false,
+    "is_new": false,
+    "is_hot": true
   },
   {
-    id: 20, name: 'Google Pixel 8a', slug: 'google-pixel-8a-020',
-    brand_name: 'Google', brand_id: 6,
-    price: 14990000, sale_price: 13490000, current_price: 13490000,
-    discount_percent: 10, stock: 70, in_stock: true,
-    primary_image: 'https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?w=400&q=80',
-    images: [
-      { id:1, image:'https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?w=600&q=80', alt_text:'Mặt trước', is_primary:true },
+    "id": 2,
+    "name": "iPhone 15",
+    "slug": "iphone-15-e40d7742",
+    "brand_name": "Apple",
+    "category_name": "Cao cấp",
+    "price": 22990000,
+    "sale_price": 19990000,
+    "current_price": 19990000,
+    "discount_percent": 13,
+    "stock": 70,
+    "in_stock": true,
+    "primary_image": "https://images.unsplash.com/photo-1664478546384-d57ffe74a78c?w=600&q=80",
+    "images": [
+      {
+        "id": 1,
+        "image": "https://images.unsplash.com/photo-1664478546384-d57ffe74a78c?w=600&q=80",
+        "alt_text": "iPhone 15",
+        "is_primary": true
+      }
     ],
-    specs: { ram: '8GB', storage: ['128GB','256GB'], colors: ['Obsidian','Porcelain','Bay','Aloe'], chip: 'Google Tensor G3', display: '6.1 inch OLED, 120Hz', battery: '4492mAh, sạc nhanh 18W, không dây 18W', camera: '64MP OIS (chính) + 13MP (góc rộng)', os: 'Android 14 (cập nhật 7 năm)', weight: '188g', water_resistance: 'IP67', extras: 'Google AI, Magic Eraser' },
-    description: 'Google Pixel 8a mang trải nghiệm Pixel cao cấp xuống phân khúc tầm trung. Chip Tensor G3 mạnh tương đương Pixel 8 Pro, camera 64MP với tất cả tính năng AI của Google, màn hình OLED 120Hz lần đầu trên dòng "a".',
-    is_new: true, is_hot: false, is_featured: false,
+    "specs": {
+      "ram": "6GB",
+      "storage": [
+        "128GB",
+        "256GB",
+        "512GB"
+      ],
+      "colors": [
+        "Đen",
+        "Xanh Dương",
+        "Xanh Lá",
+        "Vàng",
+        "Hồng"
+      ],
+      "chip": "Apple A16 Bionic (4nm)",
+      "display": "6.1 inch Super Retina XDR OLED",
+      "camera": "Chính 48MP + Góc rộng 12MP",
+      "battery": "3349 mAh, Sạc Type-C",
+      "os": "iOS 17"
+    },
+    "description": "iPhone 15 sở hữu tính năng Dynamic Island thông minh, camera 48MP nâng cấp chụp ảnh siêu nét và cổng kết nối USB-C tiện lợi.",
+    "view_count": 96328,
+    "avg_rating": 5.0,
+    "review_count": 2,
+    "is_featured": true,
+    "is_new": false,
+    "is_hot": true
   },
+  {
+    "id": 4,
+    "name": "Samsung Galaxy A55",
+    "slug": "samsung-galaxy-a55-90bb6b60",
+    "brand_name": "Samsung",
+    "category_name": "Tầm trung",
+    "price": 10990000,
+    "sale_price": 9490000,
+    "current_price": 9490000,
+    "discount_percent": 13,
+    "stock": 120,
+    "in_stock": true,
+    "primary_image": "https://images.unsplash.com/photo-1585060544812-6b45742d762f?w=600&q=80",
+    "images": [
+      {
+        "id": 1,
+        "image": "https://images.unsplash.com/photo-1585060544812-6b45742d762f?w=600&q=80",
+        "alt_text": "Samsung Galaxy A55",
+        "is_primary": true
+      }
+    ],
+    "specs": {
+      "ram": "8GB",
+      "storage": [
+        "128GB",
+        "256GB"
+      ],
+      "colors": [
+        "Xanh Băng",
+        "Xanh Navy",
+        "Tím"
+      ],
+      "chip": "Exynos 1480 (4nm)",
+      "display": "6.6 inch Super AMOLED, FHD+, 120Hz",
+      "camera": "50MP + 12MP + 5MP",
+      "battery": "5000 mAh, Sạc 25W"
+    },
+    "description": "Galaxy A55 với thiết kế viền kim loại sang trọng, màn hình Super AMOLED 120Hz rực rỡ và pin dung lượng lớn 5000mAh.",
+    "view_count": 112980,
+    "avg_rating": 5.0,
+    "review_count": 2,
+    "is_featured": false,
+    "is_new": true,
+    "is_hot": true
+  },
+  {
+    "id": 6,
+    "name": "Xiaomi Redmi Note 13",
+    "slug": "xiaomi-redmi-note-13-9d0a6ab1",
+    "brand_name": "Xiaomi",
+    "category_name": "Tầm trung",
+    "price": 5990000,
+    "sale_price": 4990000,
+    "current_price": 4990000,
+    "discount_percent": 16,
+    "stock": 150,
+    "in_stock": true,
+    "primary_image": "https://images.unsplash.com/photo-1580910051074-3eb694886505?w=600&q=80",
+    "images": [
+      {
+        "id": 1,
+        "image": "https://images.unsplash.com/photo-1580910051074-3eb694886505?w=600&q=80",
+        "alt_text": "Xiaomi Redmi Note 13",
+        "is_primary": true
+      }
+    ],
+    "specs": {
+      "ram": "6GB",
+      "storage": [
+        "128GB"
+      ],
+      "colors": [
+        "Đen Than",
+        "Xanh Băng",
+        "Vàng Cát"
+      ],
+      "chip": "Snapdragon 685 (6nm)",
+      "display": "6.67 inch AMOLED, FHD+, 120Hz",
+      "camera": "108MP + 8MP + 2MP",
+      "battery": "5000 mAh, Sạc 33W"
+    },
+    "description": "Redmi Note 13 nổi bật trong phân khúc tầm trung với camera 108MP siêu nét, màn hình AMOLED 120Hz viền mỏng ấn tượng.",
+    "view_count": 113793,
+    "avg_rating": 5.0,
+    "review_count": 2,
+    "is_featured": false,
+    "is_new": true,
+    "is_hot": true
+  },
+  {
+    "id": 8,
+    "name": "Xiaomi Redmi 13C",
+    "slug": "xiaomi-redmi-13c-b8d7603c",
+    "brand_name": "Xiaomi",
+    "category_name": "Giá rẻ",
+    "price": 3490000,
+    "sale_price": 2990000,
+    "current_price": 2990000,
+    "discount_percent": 14,
+    "stock": 200,
+    "in_stock": true,
+    "primary_image": "https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=600&q=80",
+    "images": [
+      {
+        "id": 1,
+        "image": "https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=600&q=80",
+        "alt_text": "Xiaomi Redmi 13C",
+        "is_primary": true
+      }
+    ],
+    "specs": {
+      "ram": "4GB",
+      "storage": [
+        "128GB"
+      ],
+      "colors": [
+        "Đen",
+        "Xanh Dương",
+        "Xanh Lá"
+      ],
+      "chip": "MediaTek Helio G85",
+      "display": "6.74 inch HD+, 90Hz",
+      "camera": "50MP + 2MP",
+      "battery": "5000 mAh, Sạc 18W"
+    },
+    "description": "Redmi 13C là sự lựa chọn lý tưởng giá rẻ với màn hình lớn 90Hz mượt mà, camera 50MP và pin bền bỉ cả ngày dài.",
+    "view_count": 201446,
+    "avg_rating": 5.0,
+    "review_count": 2,
+    "is_featured": false,
+    "is_new": true,
+    "is_hot": true
+  },
+  {
+    "id": 9,
+    "name": "iPhone 16 Pro Max",
+    "slug": "iphone-16-pro-max",
+    "brand_name": "Apple",
+    "category_name": "Cao cấp",
+    "price": 37990000,
+    "sale_price": 35990000,
+    "current_price": 35990000,
+    "discount_percent": 5,
+    "stock": 40,
+    "in_stock": true,
+    "primary_image": "https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?w=600&q=80",
+    "images": [
+      {
+        "id": 1,
+        "image": "https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?w=600&q=80",
+        "alt_text": "iPhone 16 Pro Max",
+        "is_primary": true
+      }
+    ],
+    "specs": {
+      "ram": "16GB",
+      "storage": [
+        "256GB",
+        "512GB"
+      ],
+      "colors": [
+        "Xanh Băng",
+        "Tím",
+        "Đen"
+      ],
+      "chip": "Snapdragon 7 Gen 3",
+      "display": "6.8 inch AMOLED, 120Hz",
+      "camera": "108MP + 50MP + 2MP",
+      "battery": "4500 mAh, Sạc nhanh 80W",
+      "os": "iOS 17"
+    },
+    "description": "iPhone 16 Pro Max chính hãng Apple — thiết kế sang trọng, hiệu năng mạnh mẽ với chip Snapdragon 7 Gen 3, màn hình 6.8 inch AMOLED, 120Hz và camera 108MP + 50MP + 2MP. Bảo hành 12 tháng, trả góp 0%.",
+    "view_count": 98010,
+    "avg_rating": 5.0,
+    "review_count": 2,
+    "is_featured": true,
+    "is_new": true,
+    "is_hot": true
+  }
 ]
 
 export const featuredProducts = products.filter((p) => p.is_featured)

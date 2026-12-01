@@ -54,3 +54,8 @@ coverage/
 # ── Database dumps ────────────────────────────────────────────
 *.sql.bak
 *.dump
+
+# SQL Server bulk-load: file TSV sinh ra, khong commit (hang GB)
+database/sqlserver/data/
+database/sqlserver/_test_copy.*
+database/.vs/

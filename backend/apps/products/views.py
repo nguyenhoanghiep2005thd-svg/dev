@@ -22,6 +22,7 @@ class BrandListCreateView(generics.ListCreateAPIView):
     serializer_class = BrandSerializer
     permission_classes = (IsAdminOrReadOnly,)
     parser_classes = (MultiPartParser, FormParser, JSONParser)
+    pagination_class = None
     search_fields = ('name',)
     ordering_fields = ('name', 'created_at')
 
@@ -38,6 +39,7 @@ class CategoryListCreateView(generics.ListCreateAPIView):
     queryset = Category.objects.filter(is_active=True)
     serializer_class = CategorySerializer
     permission_classes = (IsAdminOrReadOnly,)
+    pagination_class = None
     search_fields = ('name',)
 
 

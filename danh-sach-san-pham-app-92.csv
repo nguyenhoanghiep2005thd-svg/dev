@@ -1,0 +1,93 @@
+﻿id;ten_san_pham;hang;danh_muc;gia;gia_khuyen_mai;ton_kho
+9;iPhone 16 Pro Max;Apple;Cao cấp;37990000;35990000;40
+1;iPhone 15 Pro Max;Apple;Cao cấp;34990000;31990000;44
+11;iPhone 14 Pro Max;Apple;Cao cấp;29990000;26990000;35
+10;iPhone 16;Apple;Cao cấp;25990000;23990000;60
+42;iPhone 15 Plus;Apple;Cao cấp;25990000;23990000;30
+2;iPhone 15;Apple;Cao cấp;22990000;19990000;70
+43;iPhone 13 Pro Max;Apple;Cao cấp;21990000;18990000;25
+12;iPhone 14;Apple;Cao cấp;19990000;17990000;55
+13;iPhone 13;Apple;Tầm trung;15990000;13990000;80
+14;iPhone 12;Apple;Tầm trung;12990000;10990000;70
+15;iPhone SE (2022);Apple;Giá rẻ;9990000;8990000;90
+81;Asus ROG Phone 8;Asus;Cao cấp;27990000;25990000;18
+83;Asus ROG Phone 7;Asus;Cao cấp;21990000;18990000;20
+82;Asus Zenfone 10;Asus;Cao cấp;14990000;12990000;30
+61;Google Pixel 8 Pro;Google;Cao cấp;24990000;22990000;25
+64;Google Pixel 7 Pro;Google;Cao cấp;19990000;17990000;20
+62;Google Pixel 8;Google;Cao cấp;18990000;16990000;35
+63;Google Pixel 7a;Google;Tầm trung;11990000;10490000;50
+65;Honor Magic 6 Pro;Honor;Cao cấp;22990000;20990000;22
+66;Honor 90;Honor;Tầm trung;9990000;8990000;60
+67;Honor X9b;Honor;Tầm trung;7490000;6790000;90
+68;Honor X7b;Honor;Giá rẻ;4290000;3790000;140
+91;Infinix Zero 30;Infinix;Tầm trung;7490000;6690000;85
+90;Infinix Note 40 Pro;Infinix;Tầm trung;6490000;5790000;100
+92;Infinix Hot 40;Infinix;Giá rẻ;3490000;2990000;170
+69;Motorola Edge 50 Pro;Motorola;Tầm trung;12990000;11490000;45
+70;Motorola Edge 40;Motorola;Tầm trung;10990000;9490000;40
+71;Motorola G84;Motorola;Tầm trung;6490000;5790000;95
+72;Motorola G24;Motorola;Giá rẻ;3490000;2990000;160
+84;Nokia X30;Nokia;Tầm trung;7990000;6990000;60
+85;Nokia G42;Nokia;Giá rẻ;4490000;3890000;130
+86;Nokia C32;Nokia;Giá rẻ;2990000;2590000;180
+77;Nothing Phone (2);Nothing;Cao cấp;15990000;13990000;35
+79;Nothing Phone (1);Nothing;Tầm trung;9990000;8490000;45
+78;Nothing Phone (2a);Nothing;Tầm trung;8990000;7990000;80
+80;CMF Phone 1;Nothing;Giá rẻ;4990000;4290000;120
+29;OPPO Find X7 Ultra;OPPO;Cao cấp;23990000;21990000;24
+33;OPPO Find N3 Flip;OPPO;Cao cấp;22990000;20990000;20
+30;OPPO Reno 11;OPPO;Tầm trung;10990000;9690000;75
+7;OPPO Reno 12;OPPO;Tầm trung;9990000;8990000;80
+51;OPPO Reno 11F;OPPO;Tầm trung;8990000;7990000;80
+31;OPPO A78;OPPO;Tầm trung;6490000;5790000;120
+52;OPPO A79;OPPO;Tầm trung;5990000;5290000;110
+53;OPPO A58;OPPO;Giá rẻ;4990000;4490000;130
+32;OPPO A18;OPPO;Giá rẻ;3290000;2890000;200
+73;OnePlus 12;OnePlus;Cao cấp;20990000;18990000;30
+74;OnePlus 12R;OnePlus;Cao cấp;14990000;13490000;40
+75;OnePlus Nord 3;OnePlus;Tầm trung;10990000;9690000;55
+76;OnePlus Nord CE 4;OnePlus;Tầm trung;8490000;7690000;70
+60;Realme GT 6;Realme;Cao cấp;14990000;13990000;40
+41;Realme GT 5;Realme;Cao cấp;13990000;11990000;40
+38;Realme 12 Pro;Realme;Tầm trung;9490000;8490000;70
+57;Realme 12+ 5G;Realme;Tầm trung;7990000;7190000;90
+58;Realme 11 Pro;Realme;Tầm trung;7490000;6790000;100
+39;Realme 11;Realme;Giá rẻ;5290000;4690000;140
+59;Realme Narzo 60;Realme;Giá rẻ;4990000;4390000;130
+40;Realme C67;Realme;Giá rẻ;4290000;3790000;175
+18;Samsung Galaxy Z Fold 5;Samsung;Cao cấp;40990000;36990000;18
+3;Samsung Galaxy S24 Ultra;Samsung;Cao cấp;31990000;27990000;32
+16;Samsung Galaxy S23 Ultra;Samsung;Cao cấp;29990000;25990000;30
+44;Samsung Galaxy S24+;Samsung;Cao cấp;27990000;24990000;30
+19;Samsung Galaxy Z Flip 5;Samsung;Cao cấp;25990000;22990000;22
+45;Samsung Galaxy S24;Samsung;Cao cấp;22990000;19990000;40
+17;Samsung Galaxy S23;Samsung;Cao cấp;21990000;18990000;45
+4;Samsung Galaxy A55;Samsung;Tầm trung;10990000;9490000;120
+22;Samsung Galaxy M54;Samsung;Tầm trung;8990000;7990000;95
+20;Samsung Galaxy A35;Samsung;Tầm trung;8490000;7490000;110
+46;Samsung Galaxy A25;Samsung;Tầm trung;6490000;5790000;120
+21;Samsung Galaxy A15;Samsung;Giá rẻ;4490000;3990000;160
+47;Samsung Galaxy A05;Samsung;Giá rẻ;3290000;2890000;190
+87;Tecno Camon 20 Pro;Tecno;Tầm trung;5990000;5290000;110
+88;Tecno Pova 5 Pro;Tecno;Giá rẻ;4490000;3890000;150
+89;Tecno Spark 20;Tecno;Giá rẻ;2990000;2590000;200
+34;Vivo X100 Pro;Vivo;Cao cấp;22990000;20990000;26
+54;Vivo X90 Pro;Vivo;Cao cấp;19990000;17990000;30
+35;Vivo V30;Vivo;Tầm trung;12990000;11490000;60
+55;Vivo V29e;Vivo;Tầm trung;8990000;7990000;75
+37;Vivo Y100;Vivo;Tầm trung;6990000;6290000;85
+36;Vivo Y28;Vivo;Giá rẻ;4290000;3790000;150
+56;Vivo Y17s;Vivo;Giá rẻ;3990000;3490000;160
+48;Xiaomi 14 Ultra;Xiaomi;Cao cấp;27990000;25990000;22
+5;Xiaomi 14;Xiaomi;Cao cấp;19990000;16990000;50
+23;Xiaomi 13T Pro;Xiaomi;Cao cấp;16990000;14990000;48
+24;Xiaomi 13T;Xiaomi;Tầm trung;11990000;10490000;65
+28;POCO F6;Xiaomi;Cao cấp;11990000;10990000;55
+49;POCO F5 Pro;Xiaomi;Cao cấp;10990000;9990000;60
+27;POCO X6 Pro;Xiaomi;Tầm trung;7990000;6990000;100
+25;Xiaomi Redmi Note 13 Pro;Xiaomi;Tầm trung;7490000;6690000;130
+50;POCO X5 Pro;Xiaomi;Tầm trung;6990000;6190000;90
+6;Xiaomi Redmi Note 13;Xiaomi;Tầm trung;5990000;4990000;150
+26;Xiaomi Redmi 12;Xiaomi;Giá rẻ;3990000;3490000;180
+8;Xiaomi Redmi 13C;Xiaomi;Giá rẻ;3490000;2990000;200

@@ -44,13 +44,19 @@ Bản script gốc dùng cú pháp PostgreSQL nên **không chạy trực tiếp
 | [`sqlserver/02_seed_data.sql`](sqlserver/02_seed_data.sql) | 6 hãng, 3 danh mục, 20 sản phẩm, 40 ảnh, 5 users, 3 đơn, 4 order items |
 | [`sqlserver/03_queries.sql`](sqlserver/03_queries.sql) | Các query mẫu (phân trang, thống kê, JSON ảnh, giỏ hàng) |
 | [`sqlserver/04_load_92_products.sql`](sqlserver/04_load_92_products.sql) | Nạp full catalog của app: 15 hãng, 3 danh mục, **92 sản phẩm**, 92 ảnh (thay 20 sản phẩm seed) |
+| [`sqlserver/05_analytics_schema.sql`](sqlserver/05_analytics_schema.sql) | 2 bảng analytics `productview` + `searchlog` (index giống Django) |
+| [`sqlserver/06_load_analytics.sql`](sqlserver/06_load_analytics.sql) | `BULK INSERT` 5.629.968 lượt xem + 112.782 lượt tìm kiếm từ file TSV |
+| [`sqlserver/export_analytics.py`](sqlserver/export_analytics.py) | Xuất 2 bảng analytics từ `db.sqlite3` ra TSV (chỉ đọc) |
 
 ### Trong SSMS
 
 1. Mở **01_schema.sql** → **Execute** (F5).
 2. Mở **02_seed_data.sql** → **Execute** — bỏ qua bước này nếu chỉ muốn catalog thật.
 3. Mở **04_load_92_products.sql** → **Execute** để có đủ 92 sản phẩm như app.
-4. (Tùy chọn) mở **03_queries.sql** → **Execute** để xem query mẫu.
+4. Chạy `python database/sqlserver/export_analytics.py` để sinh 2 file TSV trong
+   `database/sqlserver/data/` (thư mục này bị gitignore, ~1.4 GB).
+5. Mở **05_analytics_schema.sql** → **Execute**, rồi **06_load_analytics.sql** → **Execute**.
+6. (Tùy chọn) mở **03_queries.sql** → **Execute** để xem query mẫu.
 
 Chạy lại từ đầu chỉ cần Execute lại `01_schema.sql` rồi `02_seed_data.sql`
 (script tự xoá bảng / xoá data cũ).
@@ -59,12 +65,21 @@ Script `04` chỉ thay **catalog** (brands/categories/products/product_images);
 đơn hàng trong `orders`/`order_items` được giữ nguyên, `order_items.product_id`
 tự về `NULL` rồi được nối lại theo tên sản phẩm.
 
+Script `06` dùng `BULK INSERT` (tab-delimited, `KEEPIDENTITY`) để id khớp app.
+Ô rỗng load thành `''` với cột NOT NULL (`referrer`) và thành `NULL` với cột
+nullable (`ip_address`, `user_id`) — đúng như dữ liệu gốc. Hai bảng analytics
+**không có FK** vì `dbo.users` bên SQL Server chỉ có 5 user demo, còn app trỏ
+tới user id 1..500.
+
 ### Bằng sqlcmd
 
 ```bash
 sqlcmd -S . -E -C -f 65001 -i database/sqlserver/01_schema.sql
 sqlcmd -S . -E -C -f 65001 -i database/sqlserver/02_seed_data.sql
 sqlcmd -S . -E -C -b -f 65001 -d phonestore_db -i database/sqlserver/04_load_92_products.sql
+python database/sqlserver/export_analytics.py
+sqlcmd -S . -E -C -b -f 65001 -d phonestore_db -i database/sqlserver/05_analytics_schema.sql
+sqlcmd -S . -E -C -b -f 65001 -d phonestore_db -i database/sqlserver/06_load_analytics.sql
 sqlcmd -S . -E -C -f 65001 -i database/sqlserver/03_queries.sql
 ```
 
