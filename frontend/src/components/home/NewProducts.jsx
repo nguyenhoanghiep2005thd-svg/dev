@@ -1,10 +1,19 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Sparkles } from 'lucide-react'
 import SectionHeader from './SectionHeader'
 import ProductGrid from './ProductGrid'
+import HomePagination from './HomePagination'
+
+const PER_PAGE = 10
+const MAX_ITEMS = 20
 
 export default function NewProducts({ products = [], loading = false }) {
-  const list = products.slice(0, 8)
+  const [page, setPage] = useState(1)
+  const list = products.slice(0, MAX_ITEMS)
+  const totalPages = Math.max(1, Math.ceil(list.length / PER_PAGE))
+  const safePage = Math.min(page, totalPages)
+  const paged = list.slice((safePage - 1) * PER_PAGE, safePage * PER_PAGE)
 
   return (
     <section className="py-14 bg-white">
@@ -25,13 +34,21 @@ export default function NewProducts({ products = [], loading = false }) {
         </div>
 
         {loading ? (
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
-            {Array.from({ length: 8 }).map((_, i) => (
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
+            {Array.from({ length: PER_PAGE }).map((_, i) => (
               <div key={i} className="card h-72 animate-pulse bg-gray-100" />
             ))}
           </div>
         ) : (
-          <ProductGrid products={list} cols={4} />
+          <>
+            <ProductGrid products={paged} cols={5} />
+            <HomePagination
+              current={safePage}
+              total={totalPages}
+              totalItems={list.length}
+              onChange={setPage}
+            />
+          </>
         )}
 
         <div className="mt-6 text-center sm:hidden">

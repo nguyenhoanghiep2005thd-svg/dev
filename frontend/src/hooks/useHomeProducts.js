@@ -29,8 +29,8 @@ export function useHomeProducts() {
     let alive = true
     ;(async () => {
       const [feat, nw, trending, bs] = await Promise.all([
-        fetchProducts({ ordering: '-price', page_size: 24 }).catch(() => null),
-        fetchProducts({ ordering: '-created_at', page_size: 12 }).catch(() => null),
+        fetchProducts({ ordering: '-price', page_size: 40 }).catch(() => null),
+        fetchProducts({ ordering: '-created_at', page_size: 20 }).catch(() => null),
         fetchTrendingProducts(7, 8).catch(() => []),
         fetchBrands().catch(() => []),
       ])
@@ -40,8 +40,17 @@ export function useHomeProducts() {
       const hotList = unwrap(trending)
       const brandList = unwrap(bs)
 
-      setFeatured(featList.length ? featList : (mockFeatured.length ? mockFeatured : mockProducts))
-      setNewest(nwList.length ? nwList : (mockNewest.length ? mockNewest : mockProducts))
+      const fallbackFeatured = [
+        ...mockFeatured,
+        ...mockProducts.filter((p) => !mockFeatured.some((f) => f.id === p.id)),
+      ].slice(0, 20)
+      const fallbackNewest = [
+        ...mockNewest,
+        ...mockProducts.filter((p) => !mockNewest.some((n) => n.id === p.id)),
+      ].slice(0, 20)
+
+      setFeatured(featList.length ? featList : fallbackFeatured)
+      setNewest(nwList.length ? nwList : fallbackNewest)
       setHot(hotList.length ? hotList : (mockHot.length ? mockHot : mockProducts))
       setBrands(brandList.length ? brandList : mockBrands)
       setLoading(false)

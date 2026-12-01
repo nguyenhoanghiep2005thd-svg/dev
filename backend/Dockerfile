@@ -66,4 +66,4 @@ EXPOSE 8000
 # nếu DB lỗi, gunicorn vẫn phải start để Render không báo 502 vĩnh viễn.
 # seed_data idempotent (get_or_create + kiểm tra tồn tại) nên chạy lại mỗi boot là an toàn,
 # nhờ đó sản phẩm luôn có ảnh mà không cần ai vào dashboard đặt Pre-Deploy Command.
-CMD ["sh", "-c", "python manage.py migrate --noinput || echo '[warn] migrate that bai — web van chay'; python manage.py collectstatic --noinput || echo '[warn] collectstatic that bai'; python manage.py seed_data || echo '[warn] seed_data that bai — web van chay'; exec gunicorn config.wsgi:application --bind 0.0.0.0:${PORT:-8000} --workers 2 --timeout 120"]
+CMD ["sh", "-c", "python manage.py migrate --noinput || echo '[warn] migrate that bai — web van chay'; python manage.py collectstatic --noinput || echo '[warn] collectstatic that bai'; python manage.py seed_data || echo '[warn] seed_data that bai — web van chay'; python manage.py seed_catalog || echo '[warn] seed_catalog that bai'; exec gunicorn config.wsgi:application --bind 0.0.0.0:${PORT:-8000} --workers 2 --timeout 120"]
