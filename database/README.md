@@ -43,21 +43,28 @@ Bản script gốc dùng cú pháp PostgreSQL nên **không chạy trực tiếp
 | [`sqlserver/01_schema.sql`](sqlserver/01_schema.sql) | Tạo database `phonestore_db` + 11 bảng, index, trigger `updated_at` |
 | [`sqlserver/02_seed_data.sql`](sqlserver/02_seed_data.sql) | 6 hãng, 3 danh mục, 20 sản phẩm, 40 ảnh, 5 users, 3 đơn, 4 order items |
 | [`sqlserver/03_queries.sql`](sqlserver/03_queries.sql) | Các query mẫu (phân trang, thống kê, JSON ảnh, giỏ hàng) |
+| [`sqlserver/04_load_92_products.sql`](sqlserver/04_load_92_products.sql) | Nạp full catalog của app: 15 hãng, 3 danh mục, **92 sản phẩm**, 92 ảnh (thay 20 sản phẩm seed) |
 
 ### Trong SSMS
 
 1. Mở **01_schema.sql** → **Execute** (F5).
-2. Mở **02_seed_data.sql** → **Execute**.
-3. (Tùy chọn) mở **03_queries.sql** → **Execute** để xem query mẫu.
+2. Mở **02_seed_data.sql** → **Execute** — bỏ qua bước này nếu chỉ muốn catalog thật.
+3. Mở **04_load_92_products.sql** → **Execute** để có đủ 92 sản phẩm như app.
+4. (Tùy chọn) mở **03_queries.sql** → **Execute** để xem query mẫu.
 
 Chạy lại từ đầu chỉ cần Execute lại `01_schema.sql` rồi `02_seed_data.sql`
 (script tự xoá bảng / xoá data cũ).
+
+Script `04` chỉ thay **catalog** (brands/categories/products/product_images);
+đơn hàng trong `orders`/`order_items` được giữ nguyên, `order_items.product_id`
+tự về `NULL` rồi được nối lại theo tên sản phẩm.
 
 ### Bằng sqlcmd
 
 ```bash
 sqlcmd -S . -E -C -f 65001 -i database/sqlserver/01_schema.sql
 sqlcmd -S . -E -C -f 65001 -i database/sqlserver/02_seed_data.sql
+sqlcmd -S . -E -C -b -f 65001 -d phonestore_db -i database/sqlserver/04_load_92_products.sql
 sqlcmd -S . -E -C -f 65001 -i database/sqlserver/03_queries.sql
 ```
 
